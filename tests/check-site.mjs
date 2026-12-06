@@ -18,7 +18,7 @@ const messages = JSON.parse(i18nSource.match(/const messages = (\{[\s\S]*?\n\});
 for (const [key,value] of Object.entries(messages)) {
   assert(value.en?.trim() && value.ko?.trim(),`Incomplete translation: ${key}`);
 }
-for (const file of ['index.html','trip-archive.html','madison.html','madison-photos.html']) {
+for (const file of ['index.html','hubertus.html','madison.html','madison-photos.html']) {
   const html = read(file);
   assert.equal((html.match(/data-language="en"/g)||[]).length,1,file);
   assert.equal((html.match(/data-language="ko"/g)||[]).length,1,file);

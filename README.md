@@ -4,9 +4,10 @@ LIVE website: https://omatty123.github.io/gye-travel-fund/
 
 GitHub repository: https://github.com/omatty123/gye-travel-fund
 
-This is the existing English/Korean family travel site. The home page gives
-the essentials for the booked March 21–23, 2027 Hubertus stay. The travel fund,
-past trips and photographs, and expanded planning notes remain in the archive.
+This is the existing English/Korean family travel site. The home page is the
+travel fund (계): the balance, monthly contributions, past trips and photographs,
+and the planning notes. The booked March 21–23, 2027 Hubertus stay has its own
+compact page at `hubertus.html`, linked from the home page.
 
 ## Work on the site
 
@@ -25,10 +26,11 @@ Pages deployment and the live page after pushing.
 
 ## Source files
 
-- `index.html`: compact current-trip page with the booked house, photographs, relaxed itinerary, map, and food stops.
+- `index.html`: home page with the travel fund, contributions, past trips, and expanded planning notes, including the eight earlier lodging alternatives.
+- `css/home.css`: styles for the home page.
+- `hubertus.html`: compact current-trip page with the booked house, photographs, relaxed itinerary, map, and food stops.
 - `css/trip.css`: styles for the compact current-trip page.
-- `trip-archive.html`: travel fund, past trips, and expanded planning notes, including the eight earlier lodging alternatives.
-- `css/home.css`: retained styles for the archive.
+- `trip-archive.html`: redirect to the home page, so links shared while the fund lived there keep working.
 - `js/i18n.js`: English/Korean text and saved language preference.
 - `js/area-map.js`: nearby map, with coordinate and source notes in `docs/map-sources.md`.
 - `assets/vendor/leaflet/`: locally bundled Leaflet 1.9.4 and license; street tiles load from OpenStreetMap.
