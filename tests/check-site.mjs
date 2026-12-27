@@ -56,7 +56,8 @@ for (const source of [read('index.html'), read('js/app.js'), i18nSource]) {
   assert.doesNotMatch(source, /previous-stays|stay-list|dogs-only|area-controls|js\/stays\.js|renderStays|possible (?:places|stays)|where should we go|어디로 갈까요|숙소 후보/i);
 }
 assert.deepEqual([...read('index.html').matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['ledger','spring','memories']);
-assert.doesNotMatch(read('index.html')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
+// A restaurant menu URL can contain 'dinner' without bringing back the old dinner plan.
+assert.doesNotMatch(read('index.html').replaceAll('lunch-dinner-menu','')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
 assert.match(read('index.html'),/id="viewer"/);
 assert.match(read('index.html'), /id="memories"/);
 for (const language of ['en','ko']) {
@@ -103,6 +104,18 @@ assert.match(home, /class="family-photo" src="assets\/optimized\/family-hero.web
 assert.match(home, /data-i18n-alt="familyPortrait"/);
 const upcoming = home.split('<section id="spring"')[1].split('</section>')[0];
 assert(!upcoming.includes('3d162984.jpg'));
+const booking = 'https://www.booking.com/hotel/us/eclectic-hubertus-home-with-game-room-and-fire-pit.html';
+assert(upcoming.includes('href="'+booking+'"'));
+assert.doesNotMatch(upcoming, /mail\.google\.com|booking_id|confirmation_number|[?&]pin=/i);
+const dining = upcoming.split('id="dining"')[1];
+assert(dining);
+const miles = [...dining.matchAll(/data-miles="([\d.]+)"/g)].map(m=>Number(m[1]));
+assert.deepEqual(miles,[2,2.4,5.8]);
+assert(miles.every(distance=>distance>0 && distance<=10));
+assert.equal(new Set([...dining.matchAll(/href="tel:(\+1\d{10})"/g)].map(m=>m[1])).size,3);
+for (const host of ['www.friesslakepub.com','foxandhoundsrestaurant.com','www.sawmill-inn.com']) {
+  assert(dining.includes('href="https://'+host+'/'));
+}
 for(const photo of ['2b9e72e4','99709226','9e5faba0']) assert(upcoming.includes('/'+photo+'.jpg'));
 assert(upcoming.includes('$1,462.23') && upcoming.includes('data-i18n="houseFeatures"'));
 assert.equal((home.match(/<img [^>]*media\.vrbo\.com/g)||[]).length,3);
@@ -116,4 +129,4 @@ assert(!home.includes('history-toggle') && !home.includes('pending-receipt'));
 const activities=JSON.parse(vm.runInNewContext(read('js/madison.js')+';JSON.stringify(activities)',{I18n:{language:'en'},document:{addEventListener(){}}}));
 assert.equal(activities.length,23);
 assert(activities.every(a=>a.hoursEn&&!/[가-힣]/.test(a.hoursEn)));
-console.log('PASS: all 4 pages bilingual, three home sections, booked Hubertus house, 45 different photos, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
+console.log('PASS: all 4 pages bilingual, three home sections, booked Hubertus house, 3 nearby restaurants, 45 different photos, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');

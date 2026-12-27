@@ -838,8 +838,56 @@
     "en": "View bank record"
   },
   "viewListing": {
-    "ko": "Vrbo에서 숙소 보기",
-    "en": "View on Vrbo"
+    "ko": "Booking.com에서 숙소 보기",
+    "en": "View on Booking.com"
+  },
+  "nearFood": {
+    "ko": "숙소 근처 식당",
+    "en": "Dining near the house"
+  },
+  "familyFood": {
+    "ko": "세 곳 모두 어린이 메뉴가 있어요. 7명이 함께 앉을 수 있는지는 전화로 확인해 주세요.",
+    "en": "All three have kids’ menus. Call ahead to confirm one table for six adults and one child."
+  },
+  "diningMenu": {
+    "ko": "메뉴",
+    "en": "Menu"
+  },
+  "bildaFood": {
+    "ko": "바비큐와 버거",
+    "en": "Barbecue and burgers"
+  },
+  "bildaTime": {
+    "ko": "일요일 11시~20시 · 월요일 15시~20시",
+    "en": "Sun 11 am–8 pm · Mon 3–8 pm"
+  },
+  "bildaMiles": {
+    "ko": "차로 2.0마일",
+    "en": "2.0 mi drive"
+  },
+  "foxFood": {
+    "ko": "스테이크와 연어, 파스타",
+    "en": "Steak, salmon and pasta"
+  },
+  "foxTime": {
+    "ko": "일요일 15시~21시 · 월요일 16시~21시",
+    "en": "Sun 3–9 pm · Mon 4–9 pm"
+  },
+  "foxMiles": {
+    "ko": "차로 2.4마일",
+    "en": "2.4 mi drive"
+  },
+  "sawmillFood": {
+    "ko": "버거와 연어 샐러드",
+    "en": "Burgers and salmon salad"
+  },
+  "sawmillTime": {
+    "ko": "일요일~화요일 7시~20시",
+    "en": "Sun–Tue 7 am–8 pm"
+  },
+  "sawmillMiles": {
+    "ko": "차로 5.8마일",
+    "en": "5.8 mi drive"
   }
 };
   const valid = value => value === 'en' || value === 'ko';

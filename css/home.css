@@ -89,6 +89,31 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
 #bank-viewer button{font-size:1.55rem}
 #bank-viewer h3{font-size:1.08rem}
 .viewer-head,.viewer-foot{display:flex;justify-content:space-between;gap:10px}
+#dining{margin-top:24px}
+.dining-heading,.restaurant-name,.restaurant-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.dining-heading h3{font-size:1.19rem}
+.dining-heading p,.restaurant-name span{color:var(--muted);font-size:.87rem}
+.restaurants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:13px 0 0;padding:0}
+.restaurants li{border-top:1px solid var(--line);padding-top:11px;font-size:.9rem;line-height:1.65}
+.restaurant-name{justify-content:space-between;gap:0 8px;margin-bottom:4px}
+.restaurant-name a{font-weight:700;letter-spacing:-.015em;text-decoration:none;font-size:1rem}
+.restaurant-name a:hover{text-decoration:underline}
+.restaurant-name span,.restaurant-links a{white-space:nowrap;font-variant-numeric:tabular-nums}
+.restaurant-links{margin-top:6px}
+@media screen and (max-width:960px){
+  .restaurants{grid-template-columns:1fr;gap:9px}
+  .restaurants li{display:grid;grid-template-columns:1fr auto;gap:0 12px}
+  .restaurant-name{grid-column:1/-1;justify-content:flex-start;gap:0 14px}
+  .restaurant-links{grid-column:2;grid-row:2/4;align-self:center;margin:0}
+}
+@media screen and (max-width:540px){
+  #dining{margin-top:20px}
+  .dining-heading p{text-wrap:pretty}
+  .restaurants li{display:block}
+  .restaurant-name{justify-content:space-between;gap:0 4px}
+  .restaurant-links{gap:22px;margin-top:2px}
+  .restaurant-links a{padding:6px 0}
+}
 @media(max-width:850px){
   .page-width{width:calc(100% - 40px)}
   .hero-top .hero-actions{width:auto;flex:none;gap:12px;flex-wrap:nowrap}
@@ -146,7 +171,7 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .balance-head h2{font-size:.92rem}
   #ledger-date{font-size:.77rem}
 }
-@page{size:auto;margin:12mm}
+@page{size:auto;margin:9mm 14mm}
 @media print{
   body{color:black;background:white;font-size:10pt;line-height:1.35}
   .hero-header,#ledger{color:#171717;background:white}
@@ -154,7 +179,7 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .hero-actions,.skip-link,#bank-link,.listing-link,.photo-controls,dialog,body>noscript{display:none!important}
   .hero-top{padding:0 0 8pt}
   .hero-top h1{font-size:18pt}
-  #ledger,#spring,#memories{padding:9pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+  #ledger,#spring,#memories{padding:7pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
   #memories{border:0}
   .fund-layout{grid-template-columns:1fr 43%;gap:20pt}
   .family-photo{aspect-ratio:1.59}
@@ -172,8 +197,18 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .section-heading h2,#memories-heading,.house-total strong{font-size:14pt}
   .leading-stay-facts,.booked,.house-total,figcaption,.caption p{font-size:9pt}
   .house-photo-grid{gap:8pt}
+  #dining{margin-top:7pt}
+  .dining-heading h3{font-size:10pt}
+  .dining-heading p,.restaurants li,.restaurant-name span{font-size:8pt}
+  .restaurants{gap:10pt;margin-top:4pt}
+  .restaurants li{padding-top:3pt;line-height:1.3}
+  .restaurant-name{display:block;margin:0}
+  .restaurant-name a{font-size:9pt;margin-right:5pt}
+  .restaurant-links{margin:0}
+  .restaurants a{color:black;text-decoration:none}
+  .restaurant-links a:first-child,.restaurant-name+p{display:none}
   .room img{aspect-ratio:1.67}
-  .cover{aspect-ratio:1.78}
+  .cover{aspect-ratio:1.95}
   .caption{margin-top:6pt}
   .house-photo-grid img,.cover,.family-photo,.room{border-radius:4pt}
 }
