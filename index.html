@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script src="js/i18n.js?v=20261226-fund"></script>
+  <script src="js/i18n.js?v=20261226-booked"></script>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/shared.css?v=20260913-lang1">
   <meta charset="UTF-8">
@@ -24,10 +24,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/home.css?v=20261226-fund">
+  <link rel="stylesheet" href="css/home.css?v=20261226-booked">
   <script src="js/fund-data.js?v=20261226-fund" defer></script>
-  <script src="js/stays.js?v=20260913-research2" defer></script>
-  <script src="js/app.js?v=20261226-fund" defer></script>
+  <script src="js/app.js?v=20261226-booked" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="js/area-map.js?v=20261020-holy-hill" defer></script>
 </head>
@@ -41,7 +40,7 @@
     </div>
     <nav aria-label="주요 메뉴" data-i18n-aria-label="mainNav">
       <a href="#ledger" data-i18n="ledger">회비 내역</a>
-      <a href="hubertus.html" data-i18n="currentTrip">이번 여행 →</a>
+      <a href="hubertus.html" data-i18n="currentTrip">휴버터스 →</a>
       <a href="#memories" data-i18n="memories">여행 기록</a>
     </nav>
     <button type="button" id="print-ledger">
@@ -85,15 +84,18 @@
       </div>
     </section>
     <section id="spring" aria-labelledby="spring-heading">
-      <div class="section-heading"><div><h2 id="spring-heading" data-i18n="springTitle">휴버터스 가족 여행</h2><p data-i18n="springGroup">2027년 3월 21~23일 · 성인 6명과 어린이 1명</p></div></div>
-      <article class="leading-stay" aria-labelledby="leading-stay-heading">
-        <div class="leading-stay-heading">
-          <h3 id="leading-stay-heading" lang="en">Eclectic Hubertus Home w/ Game Room &amp; Fire Pit!</h3>
-          <p class="leading-stay-status" data-i18n="leadingStatus">숙소 예약 완료</p>
+      <div class="section-heading">
+        <div>
+          <div class="booking-heading">
+            <h2 id="spring-heading" data-i18n="springTitle">2027년 휴버터스 가족 여행</h2>
+            <span class="leading-stay-status" data-i18n="leadingStatus">숙소 예약 완료</span>
+          </div>
+          <p data-i18n="springGroup">3월 21~23일 · 2박 3일 · 성인 6명과 어린이 1명</p>
         </div>
+      </div>
+      <article class="leading-stay" aria-labelledby="leading-stay-heading">
+        <h3 id="leading-stay-heading" lang="en">Eclectic Hubertus Home w/ Game Room &amp; Fire Pit!</h3>
         <p class="leading-stay-location" data-i18n="leadingLocation">4768 Sonseeahray Dr, Hubertus, WI 53033</p>
-        <p class="leading-stay-dates" data-i18n="leadingDates">2027년 3월 21–23일 · 2박</p>
-        <p class="leading-stay-guests" data-i18n="leadingGuests">성인 6명 + 아이 1명</p>
         <p class="leading-stay-facts" data-i18n="leadingFacts">침실 3개 + 로프트 · 욕실 3.5개 · 최대 12명</p>
         <div class="house-photo-grid">
           <figure>
@@ -228,20 +230,9 @@
           <p class="plan-note" data-i18n="areaChecked">2026년 10월 20일 공식 정보 확인. 시간은 미국 중부시간이며, 2027년 3월 방문 전에 다시 확인해 주세요.</p>
         </article>
       </div>
-      <details class="previous-stays">
-        <summary><span data-i18n="otherOptions">기존에 조사한 다른 숙소</span><span class="research-status" id="research-status"></span></summary>
-        <p class="section-intro" data-i18n="springIntro">도시, 작은 마을, 호숫가와 숲속 숙소를 함께 비교해요. 숙소·관리업체의 공식 웹사이트와 Vrbo 등 여러 출처에서 성인 6명과 아이 1명의 잠자리, 반려견 동반 규정을 확인했어요. 각 후보의 근거 링크도 함께 볼 수 있어요.</p>
-        <p class="booking-note" data-i18n="bookingNote">아래 8개 후보는 2026년 9월 13일 확인한 숙소 정보예요. 2027년 3월 예약 가능 여부와 총요금은 아직 확인하지 않았어요.</p>
-        <div id="area-controls" class="area-controls" role="group" data-i18n-aria-label="areaFilter"></div>
-        <label class="pet-filter"><input id="dogs-only" type="checkbox" checked aria-controls="stay-list" aria-describedby="pet-filter-note"><span data-i18n="dogsOnly">반려견 동반이 가능한 숙소만 보기</span></label>
-        <p id="pet-filter-note" class="pet-filter-note" data-i18n="petFilterNote">반려견 동반 가능 여부가 확인된 숙소만 표시해요. 마릿수·크기 제한과 추가 요금은 예약 전에 확인해 주세요.</p>
-        <p id="stay-count" class="stay-count" role="status"></p>
-        <div id="stay-list"></div>
-        <p class="season-note" data-i18n="seasonNote">3월에는 호숫가 산책과 실내에서 함께 보내는 시간을 중심으로 생각해요. 수영·보트·야외 시설 운영은 별도 확인이 필요해요. 숙소 사진은 각 소유주·관리업체의 등록 페이지에서 제공해요.</p>
-      </details>
     </section>
     <section id="memories" aria-labelledby="memories-heading"><div class="section-heading"><div><h2 id="memories-heading" data-i18n="pastTitle">함께한 여행</h2><p data-i18n="pastIntro">우리 가족의 여행 기록</p></div></div><div class="trip-cards" id="trip-grid"></div></section>
   </main>
   <footer class="footer page-width"><p data-i18n="footer">사랑으로 함께하는 우리 가족</p><p class="signature" data-i18n="signature">올림, 양코사위</p><a href="#" data-i18n="top">맨 위로</a></footer>
-  <noscript><p class="page-width" data-i18n="noscript">잔액과 여행 목록을 보려면 JavaScript를 켜 주세요. / Enable JavaScript to view the fund and stays.</p></noscript>
+  <noscript><p class="page-width" data-i18n="noscript">잔액과 여행 기록을 보려면 JavaScript를 켜 주세요. / Enable JavaScript to view the fund and past trips.</p></noscript>
 </body></html>

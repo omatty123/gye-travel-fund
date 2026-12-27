@@ -6,8 +6,6 @@ const t = key => I18n.t(key);
 const local = value => value[I18n.language];
 const translated = key => escapeHTML(t(key));
 const external = ' target="_blank" rel="noopener noreferrer"';
-let selectedArea = 'all';
-let dogsOnly = true;
 const imgIdx = {};
 const tripCopy = {
   madison: {en: {title:'Madison family vacation',date:'March 22–24, 2026'},ko:{title:'매디슨 가족 휴가',date:'2026년 3월 22–24일'}},
@@ -56,64 +54,6 @@ function renderFund() {
   text('resume-date', t('fundResume').replace('{next}', month(next)));
 }
 
-function renderAreaControls() {
-  const options = [{id:'all',name:{ko:t('allAreas'),en:t('allAreas')}},...regions];
-  const controls = document.getElementById('area-controls');
-  controls.innerHTML = options.map(area=>`<button type="button" data-area="${area.id}" aria-controls="stay-list" aria-pressed="${area.id===selectedArea}">${escapeHTML(local(area.name))}</button>`).join('');
-  controls.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
-    selectedArea = button.dataset.area;
-    controls.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-    renderStays();
-  }));
-}
-function sourceLink(source, context = '') {
-  const label = typeof source.label === 'string' ? source.label : local(source.label);
-  return `<a href="${escapeHTML(source.url)}"${external}>${escapeHTML(label)}<span class="sr-only">${context?' — '+escapeHTML(context):''} (${translated('newTab')})</span></a>`;
-}
-function renderStay(stay) {
-  const copy = local(stay.text), name = local(stay.name);
-  const facts = I18n.language==='ko' ? `최대 ${stay.capacity}명 · 침실 ${stay.bedrooms} · 욕실 ${stay.baths}` : `Up to ${stay.capacity} guests · ${stay.bedrooms} bedrooms · ${stay.baths} bathrooms`;
-  const policy = stay.petPolicy || {status:'unknown',detail:{en:t('petUnknownDetail'),ko:t('petUnknownDetail')}};
-  const policyKey = {allowed:'petAllowed',not_allowed:'petNotAllowed',unknown:'petUnknown'}[policy.status] || 'petUnknown';
-  const sources = stay.sources || [];
-  const photo = stay.photo ? `<img src="${escapeHTML(stay.photo)}" alt="${escapeHTML(name+' · '+t('hostPhoto'))}" width="960" height="640" loading="lazy" decoding="async">` : `<span>${translated('photoFallback')}</span>`;
-  const rating = Number.isFinite(stay.rating) ? ` · ${stay.rating.toFixed(2)} / 5` : '';
-  const sourceNames = {'Owner website':t('ownerWebsite'),'Manager website':t('managerWebsite')};
-  const sourceName = typeof stay.sourceName === 'object' && stay.sourceName ? local(stay.sourceName) : sourceNames[stay.sourceName] || stay.sourceName;
-  return `<article class="stay">
-    <a class="stay-photo" href="${escapeHTML(stay.url)}"${external} aria-label="${escapeHTML(name+' · '+t('viewProperty')+' ('+t('newTab')+')')}">${photo}</a>
-    <div class="stay-content"><h4>${escapeHTML(name)}</h4><p class="stay-location">${escapeHTML(local(stay.location))}</p><p class="stay-fit">${escapeHTML(copy.fit)}</p><p class="stay-facts">${facts}</p>
-    <div class="pet-policy pet-policy-${escapeHTML(policy.status)}"><strong>${translated(policyKey)}</strong><p>${escapeHTML(local(policy.detail))}</p></div><p>${escapeHTML(copy.description)}</p>
-    <dl class="stay-details"><div><dt>${translated('beds')}</dt><dd>${escapeHTML(copy.beds)}</dd></div><div><dt>${translated('check')}</dt><dd>${escapeHTML(copy.check)}</dd></div>${stay.priceNote?`<div><dt>${translated('priceInformation')}</dt><dd>${escapeHTML(local(stay.priceNote))}</dd></div>`:''}</dl>
-    <div class="stay-links"><a class="primary-link" href="${escapeHTML(stay.url)}"${external}>${translated('viewProperty')}<span class="sr-only"> — ${escapeHTML(name)} (${translated('newTab')})</span></a></div>
-    ${sources.length?`<div class="stay-sources" aria-label="${translated('listingSources')}">${sources.map(source=>sourceLink(source,name)).join('')}</div>`:''}
-    <p class="listing-source">${escapeHTML(sourceName || t('propertyListing'))}${rating} · ${translated('sourceDate')}</p></div>
-  </article>`;
-}
-function renderStays() {
-  const totalAreas = new Set(stays.map(stay=>stay.region)).size;
-  document.getElementById('research-status').textContent = I18n.language==='ko'?`${totalAreas}개 지역 · 숙소 후보 ${stays.length}곳`:`${totalAreas} areas · ${stays.length} possible stays`;
-  document.getElementById('dogs-only').checked = dogsOnly;
-  const filteredStays = stays.filter(stay=>(selectedArea==='all'||stay.region===selectedArea)&&(!dogsOnly||stay.petPolicy?.status==='allowed'));
-  const shownRegions = regions.filter(area=>(selectedArea==='all'||area.id===selectedArea)&&filteredStays.some(stay=>stay.region===area.id));
-  const count = filteredStays.length;
-  document.getElementById('stay-count').textContent = I18n.language==='ko'?`${count}개 숙소 후보 · 날짜별 요금 미확인`:`${count} possible stays · Date-specific prices unverified`;
-  if (!count) {
-    document.getElementById('stay-list').innerHTML = `<div class="stay-empty"><p>${translated(selectedArea==='all'?'noDogStaysAll':'noDogStays')}</p>${selectedArea!=='all'?`<button id="show-all-areas" type="button" aria-controls="stay-list">${translated('showAllAreas')}</button>`:''}</div>`;
-    document.getElementById('show-all-areas')?.addEventListener('click',()=>{
-      selectedArea = 'all';
-      renderAreaControls();
-      renderStays();
-      document.querySelector('[data-area="all"]').focus();
-    });
-    return;
-  }
-  document.getElementById('stay-list').innerHTML = shownRegions.map(area=>{
-    const searches = (area.sources || []).map(source=>sourceLink(source,local(area.name))).join('');
-    return `<div class="stay-area"><div class="area-heading"><h3>${escapeHTML(local(area.name))}</h3><p>${escapeHTML(local(area.description))}</p>${searches?`<div class="area-searches">${searches}</div><p class="search-date-note">${translated('chooseMarch')}</p>`:''}</div>${filteredStays.filter(stay=>stay.region===area.id).map(renderStay).join('')}</div>`;
-  }).join('');
-  document.querySelectorAll('.stay-photo img').forEach(img=>img.addEventListener('error',()=>{img.hidden=true;const message=document.createElement('span');message.textContent=t('photoFallback');img.parentElement.append(message);},{once:true}));
-}
 const arrow = direction => '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+(direction<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
 function renderTrips() {
   const openNotes = [...document.querySelectorAll('.trip-details[open]')].map(el=>el.dataset.tripNotes);
@@ -143,10 +83,9 @@ function cycleImg(id,direction) {
   img.alt = local(tripCopy[id]).title+' · '+t('photo')+' '+(imgIdx[id]+1);
   document.getElementById('count-'+id).textContent = (imgIdx[id]+1)+' / '+trip.photos.length;
 }
-function renderHome() {renderFund();renderAreaControls();renderStays();renderTrips();}
+function renderHome() {renderFund();renderTrips();}
 document.addEventListener('DOMContentLoaded',()=>{
   renderHome();
-  document.getElementById('dogs-only').addEventListener('change',event=>{dogsOnly=event.target.checked;renderStays();});
   document.getElementById('print-ledger').addEventListener('click', () => window.print());
 });
 document.addEventListener('languagechange',renderHome);

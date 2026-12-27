@@ -42,20 +42,12 @@
     "en": "March 21–23, 2027 · Booked Hubertus stay →"
   },
   "springTitle": {
-    "ko": "휴버터스 가족 여행",
-    "en": "Family trip to Hubertus"
+    "ko": "2027년 휴버터스 가족 여행",
+    "en": "Hubertus 2027"
   },
   "springGroup": {
-    "ko": "2027년 3월 21~23일 · 성인 6명과 어린이 1명",
-    "en": "March 21–23, 2027 · 6 adults and 1 child"
-  },
-  "springIntro": {
-    "ko": "도시, 작은 마을, 호숫가와 숲속 숙소를 함께 비교해요. 숙소·관리업체의 공식 웹사이트와 Vrbo 등 여러 출처에서 성인 6명과 아이 1명의 잠자리, 반려견 동반 규정을 확인했어요. 각 후보의 근거 링크도 함께 볼 수 있어요.",
-    "en": "Compare cities, small towns, lakes, and cabins. We researched owner and rental-agency websites, Vrbo, and other sources for sleeping space for six adults and one child, with an explicit check of pet-dog policies. Each candidate links to the sources behind it."
-  },
-  "bookingNote": {
-    "ko": "아래 8개 후보는 2026년 9월 13일 확인한 숙소 정보예요. 2027년 3월 예약 가능 여부와 총요금은 아직 확인하지 않았어요.",
-    "en": "The eight alternatives below were researched September 13, 2026. March 2027 availability and total prices have not been checked."
+    "ko": "3월 21~23일 · 2박 3일 · 성인 6명과 어린이 1명",
+    "en": "March 21–23 · 2 nights · 6 adults and 1 child"
   },
   "leadingStatus": {
     "ko": "숙소 예약 완료",
@@ -64,14 +56,6 @@
   "leadingLocation": {
     "ko": "4768 Sonseeahray Dr, Hubertus, WI 53033",
     "en": "4768 Sonseeahray Dr, Hubertus, WI 53033"
-  },
-  "leadingDates": {
-    "ko": "2027년 3월 21–23일 · 2박",
-    "en": "March 21–23, 2027 · 2 nights"
-  },
-  "leadingGuests": {
-    "ko": "성인 6명 + 아이 1명",
-    "en": "6 adults + 1 child"
   },
   "leadingFacts": {
     "ko": "침실 3개 + 로프트 · 욕실 3.5개 · 최대 12명",
@@ -421,14 +405,6 @@
     "ko": "2026년 10월 20일 공식 정보 확인. 시간은 미국 중부시간이며, 2027년 3월 방문 전에 다시 확인해 주세요.",
     "en": "Official information checked October 20, 2026. Times are Central; recheck before the March 2027 visit."
   },
-  "otherOptions": {
-    "ko": "기존에 조사한 다른 숙소",
-    "en": "Other researched stays"
-  },
-  "seasonNote": {
-    "ko": "3월에는 호숫가 산책과 실내에서 함께 보내는 시간을 중심으로 생각해요. 수영·보트·야외 시설 운영은 별도 확인이 필요해요. 숙소 사진은 각 소유주·관리업체의 등록 페이지에서 제공해요.",
-    "en": "For March, think shoreline walks and time together indoors. Swimming, boats, and outdoor facilities need separate seasonal checks. Property photos come from the owner or manager’s listing."
-  },
   "parents": {
     "ko": "부모님",
     "en": "Mom & Dad"
@@ -470,8 +446,8 @@
     "en": "Back to top"
   },
   "noscript": {
-    "ko": "잔액과 여행 목록을 보려면 JavaScript를 켜 주세요. / Enable JavaScript to view the fund and stays.",
-    "en": "Enable JavaScript to view the fund and stays. / 잔액과 여행 목록을 보려면 JavaScript를 켜 주세요."
+    "ko": "잔액과 여행 기록을 보려면 JavaScript를 켜 주세요. / Enable JavaScript to view the fund and past trips.",
+    "en": "Enable JavaScript to view the fund and past trips. / 잔액과 여행 기록을 보려면 JavaScript를 켜 주세요."
   },
   "back": {
     "ko": "← 여행 계 홈",
@@ -481,89 +457,9 @@
     "ko": "언어 선택",
     "en": "Choose language"
   },
-  "beds": {
-    "ko": "잠자리",
-    "en": "Sleeping arrangements"
-  },
-  "check": {
-    "ko": "확인할 점",
-    "en": "Before choosing"
-  },
-  "photosDates": {
-    "ko": "사진·예약 날짜 보기",
-    "en": "Photos & dates"
-  },
   "newTab": {
     "ko": "새 창",
     "en": "new tab"
-  },
-  "hostPhoto": {
-    "ko": "소유주·관리업체가 제공한 숙소 사진",
-    "en": "owner- or manager-provided property photo"
-  },
-  "photoFallback": {
-    "ko": "숙소 페이지에서 사진 보기",
-    "en": "View photos on the property page"
-  },
-  "sourceDate": {
-    "ko": "2026.09.13 확인",
-    "en": "Checked Sep 13, 2026"
-  },
-  "reviews": {
-    "ko": "후기",
-    "en": "reviews"
-  },
-  "allAreas": {
-    "ko": "전체 지역",
-    "en": "All areas"
-  },
-  "dogsOnly": {
-    "ko": "반려견 동반이 가능한 숙소만 보기",
-    "en": "Only stays that allow pet dogs"
-  },
-  "petFilterNote": {
-    "ko": "반려견 동반 가능 여부가 확인된 숙소만 표시해요. 마릿수·크기 제한과 추가 요금은 예약 전에 확인해 주세요.",
-    "en": "This filter includes only stays confirmed to allow pet dogs. Check the number and size limits, and any extra fees, before booking."
-  },
-  "petAllowed": {
-    "ko": "반려견 동반 가능",
-    "en": "Pet dogs allowed"
-  },
-  "petNotAllowed": {
-    "ko": "반려견 동반 불가",
-    "en": "Pet dogs not allowed"
-  },
-  "petUnknown": {
-    "ko": "반려견 동반 여부 미확인",
-    "en": "Pet-dog policy unconfirmed"
-  },
-  "petUnknownDetail": {
-    "ko": "예약 전에 호스트에게 반려견 동반 가능 여부를 확인해 주세요.",
-    "en": "Ask the host whether pet dogs are allowed before booking."
-  },
-  "noDogStays": {
-    "ko": "이 지역에는 반려견 동반이 확인된 숙소가 없어요. 전체 지역에서 찾아보세요.",
-    "en": "No confirmed dog-friendly stays in this area. Try All areas."
-  },
-  "noDogStaysAll": {
-    "ko": "반려견 동반 가능 여부가 확인된 숙소가 아직 없어요. 필터를 해제하면 전체 후보를 볼 수 있어요.",
-    "en": "No stays are yet confirmed to allow pet dogs. Turn off this filter to see all candidates."
-  },
-  "showAllAreas": {
-    "ko": "전체 지역에서 보기",
-    "en": "Show all areas"
-  },
-  "areaFilter": {
-    "ko": "숙소 지역 선택",
-    "en": "Choose a lodging area"
-  },
-  "searchArea": {
-    "ko": "이 지역에서 더 찾아보기",
-    "en": "Search more stays in this area"
-  },
-  "choices": {
-    "ko": "개 숙소 후보",
-    "en": "possible stays"
   },
   "lodgingCost": {
     "ko": "숙소 비용",
@@ -649,37 +545,9 @@
     "ko": "웹사이트",
     "en": "Website"
   },
-  "chooseMarch": {
-    "ko": "예약 사이트에서 2027년 3월의 실제 날짜와 인원·반려견 수를 선택해 주세요. 기본 날짜는 다를 수 있으며, 예약 가능 여부와 총요금은 아직 확인하지 않았어요.",
-    "en": "Enter your actual March 2027 dates, guests, and dogs on the booking site. Default dates may differ; availability and total prices remain unchecked."
-  },
   "siteDescription": {
     "ko": "우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록",
     "en": "Family fund totals, household contributions and trips."
-  },
-  "viewProperty": {
-    "ko": "숙소 보기",
-    "en": "View property"
-  },
-  "priceInformation": {
-    "ko": "요금 안내",
-    "en": "Price information"
-  },
-  "listingSources": {
-    "ko": "숙소 정보 출처",
-    "en": "Property information sources"
-  },
-  "propertyListing": {
-    "ko": "숙소 등록 정보",
-    "en": "Property listing"
-  },
-  "ownerWebsite": {
-    "ko": "숙소 공식 웹사이트",
-    "en": "Owner website"
-  },
-  "managerWebsite": {
-    "ko": "관리업체 웹사이트",
-    "en": "Manager website"
   },
   "mapHouseShort": {
     "ko": "HOUSE HQ",
@@ -834,8 +702,8 @@
     "en": "The fund, past trips, and earlier planning notes."
   },
   "currentTrip": {
-    "ko": "이번 여행 →",
-    "en": "Current trip →"
+    "ko": "휴버터스 →",
+    "en": "Hubertus →"
   },
   "compactFocus": {
     "ko": "Holy Hill · 3월 22일 월요일",

@@ -51,13 +51,16 @@ for (const stay of catalogue.stays) {
   for(const lang of ['en','ko']) for(const key of ['fit','description','beds','check']) assert(stay.text[lang][key],`${stay.id} ${lang} ${key}`);
   assert(!/[가-힣]/.test(JSON.stringify(stay.text.en)),stay.id);
 }
+// The old research data is kept separately. The page only shows the booked house.
+for (const source of [read('index.html'), read('js/app.js'), i18nSource]) {
+  assert.doesNotMatch(source, /previous-stays|stay-list|dogs-only|area-controls|js\/stays\.js|renderStays|possible (?:places|stays)|where should we go|어디로 갈까요|숙소 후보/i);
+}
+assert.match(read('index.html'), /id="leading-stay-heading"/);
+assert.match(read('index.html'), /id="memories"/);
 for (const language of ['en','ko']) {
-  const cards=JSON.parse(vm.runInNewContext(read('js/stays.js')+'\n'+read('js/app.js')+';JSON.stringify(stays.map(renderStay))',{I18n:{language,t:key=>messages[key][language]},document:{addEventListener(){}}}));
-  cards.forEach((card,index)=>{
-    assert(card.includes(catalogue.stays[index].url),`Changed property link: ${index}`);
-    assert(!/NaN|undefined|Airbnb|adults=7/.test(card),`Invalid card: ${index}`);
-    if(language==='en') assert(!/[가-힣]/.test(card),`Korean leaks into English card: ${index}`);
-  });
+  assert.match(messages.springTitle[language], /Hubertus 2027|2027년 휴버터스/);
+  assert.match(messages.springGroup[language], /March 21–23|3월 21~23일/);
+  assert.match(messages.leadingStatus[language], /booked|예약 완료/i);
 }
 const fundSource=read('js/fund-data.js');
 const financial = JSON.parse(vm.runInNewContext(fundSource+'\n'+read('js/app.js')+';JSON.stringify({data,totals:calculateFund(data)})',{document:{addEventListener(){}}}));
@@ -93,4 +96,4 @@ assert(!home.includes('history-toggle') && !home.includes('pending-receipt'));
 const activities=JSON.parse(vm.runInNewContext(read('js/madison.js')+';JSON.stringify(activities)',{I18n:{language:'en'},document:{addEventListener(){}}}));
 assert.equal(activities.length,23);
 assert(activities.every(a=>a.hoursEn&&!/[가-힣]/.test(a.hoursEn)));
-console.log('PASS: all 4 pages bilingual, 8 dog-friendly stays in 4 areas with multiple primary sources, exact property links, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
+console.log('PASS: all 4 pages bilingual, booked Hubertus house with no shortlist, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
