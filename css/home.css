@@ -99,19 +99,25 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
 .restaurant-name a{font-weight:700;letter-spacing:-.015em;text-decoration:none;font-size:1rem}
 .restaurant-name a:hover{text-decoration:underline}
 .restaurant-name span,.restaurant-links a{white-space:nowrap;font-variant-numeric:tabular-nums}
+.vegetarian{color:var(--green);text-wrap:pretty}
+.vegetarian strong{font-weight:700;margin-right:.28em}
 .restaurant-links{margin-top:6px}
+@media screen and (min-width:961px){
+  .restaurants li{display:flex;flex-direction:column}
+  .vegetarian{margin-bottom:auto}
+}
 @media screen and (max-width:960px){
   .restaurants{grid-template-columns:1fr;gap:9px}
   .restaurants li{display:grid;grid-template-columns:1fr auto;gap:0 12px}
   .restaurant-name{grid-column:1/-1;justify-content:flex-start;gap:0 14px}
-  .restaurant-links{grid-column:2;grid-row:2/4;align-self:center;margin:0}
+  .restaurant-links{grid-column:2;grid-row:2/5;align-self:center;margin:0;max-width:170px;justify-content:flex-end}
 }
 @media screen and (max-width:540px){
   #dining{margin-top:20px}
   .dining-heading p{text-wrap:pretty}
   .restaurants li{display:block}
   .restaurant-name{justify-content:space-between;gap:0 4px}
-  .restaurant-links{gap:22px;margin-top:2px}
+  .restaurant-links{gap:16px;margin-top:2px;max-width:none;justify-content:flex-start}
   .restaurant-links a{padding:6px 0}
 }
 @media(max-width:850px){
@@ -206,7 +212,8 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .restaurant-name a{font-size:9pt;margin-right:5pt}
   .restaurant-links{margin:0}
   .restaurants a{color:black;text-decoration:none}
-  .restaurant-links a:first-child,.restaurant-name+p{display:none}
+  .restaurant-links a:not([href^="tel:"]),.restaurant-name+p{display:none}
+  .vegetarian{color:black}
   .room img{aspect-ratio:1.67}
   .cover{aspect-ratio:1.95}
   .caption{margin-top:6pt}

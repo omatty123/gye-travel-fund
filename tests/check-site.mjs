@@ -56,8 +56,8 @@ for (const source of [read('index.html'), read('js/app.js'), i18nSource]) {
   assert.doesNotMatch(source, /previous-stays|stay-list|dogs-only|area-controls|js\/stays\.js|renderStays|possible (?:places|stays)|where should we go|어디로 갈까요|숙소 후보/i);
 }
 assert.deepEqual([...read('index.html').matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['ledger','spring','memories']);
-// A restaurant menu URL can contain 'dinner' without bringing back the old dinner plan.
-assert.doesNotMatch(read('index.html').replaceAll('lunch-dinner-menu','')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
+// The restaurant menu links describe meal times. The old trip plans must stay off the page.
+assert.doesNotMatch(read('index.html').replaceAll('lunch-dinner-menu','').replaceAll('all-day-breakfast-menu','')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
 assert.match(read('index.html'),/id="viewer"/);
 assert.match(read('index.html'), /id="memories"/);
 for (const language of ['en','ko']) {
@@ -113,6 +113,19 @@ const miles = [...dining.matchAll(/data-miles="([\d.]+)"/g)].map(m=>Number(m[1])
 assert.deepEqual(miles,[2,2.4,5.8]);
 assert(miles.every(distance=>distance>0 && distance<=10));
 assert.equal(new Set([...dining.matchAll(/href="tel:(\+1\d{10})"/g)].map(m=>m[1])).size,3);
+const places = [...dining.matchAll(/<li data-miles="[^"]+">([\s\S]*?)<\/li>/g)];
+assert.equal(places.length,3);
+for (const [i, [id, ko, en]] of [
+  ['bilda', '치즈 피자', 'Cheese Pizza'],
+  ['fox', '채소 파스타', 'Fresh Vegetable Pasta'],
+  ['sawmill', '채소 오믈렛', 'Garden Veggie Omelet'],
+].entries()) {
+  const key = id+'Vegetarian';
+  assert(places[i][1].includes('data-i18n="'+key+'"'));
+  assert(messages[key].ko.includes(ko) && messages[key].en.includes(en));
+}
+assert(dining.includes('href="https://www.sawmill-inn.com/all-day-breakfast-menu"'));
+assert(dining.includes('href="https://bildas-friess-lake-pub-market.local.site/s/order"'));
 for (const host of ['www.friesslakepub.com','foxandhoundsrestaurant.com','www.sawmill-inn.com']) {
   assert(dining.includes('href="https://'+host+'/'));
 }
@@ -129,4 +142,4 @@ assert(!home.includes('history-toggle') && !home.includes('pending-receipt'));
 const activities=JSON.parse(vm.runInNewContext(read('js/madison.js')+';JSON.stringify(activities)',{I18n:{language:'en'},document:{addEventListener(){}}}));
 assert.equal(activities.length,23);
 assert(activities.every(a=>a.hoursEn&&!/[가-힣]/.test(a.hoursEn)));
-console.log('PASS: all 4 pages bilingual, three home sections, booked Hubertus house, 3 nearby restaurants, 45 different photos, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
+console.log('PASS: all 4 pages bilingual, three home sections, booked Hubertus house, 3 nearby restaurants with vegetarian mains, 45 different photos, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');

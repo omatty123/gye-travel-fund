@@ -888,6 +888,26 @@
   "sawmillMiles": {
     "ko": "차로 5.8마일",
     "en": "5.8 mi drive"
+  },
+  "vegetarianLabel": {
+    "ko": "채식",
+    "en": "Vegetarian"
+  },
+  "bildaVegetarian": {
+    "ko": "치즈 피자",
+    "en": "Cheese Pizza"
+  },
+  "foxVegetarian": {
+    "ko": "채소 파스타 (파르메산 치즈 포함)",
+    "en": "Fresh Vegetable Pasta Sauté with Parmesan"
+  },
+  "sawmillVegetarian": {
+    "ko": "채소 오믈렛 (종일 주문 가능)",
+    "en": "Garden Veggie Omelet, served all day"
+  },
+  "allDayMenu": {
+    "ko": "종일 메뉴",
+    "en": "All-day menu"
   }
 };
   const valid = value => value === 'en' || value === 'ko';
