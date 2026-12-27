@@ -109,8 +109,15 @@ assert(upcoming.includes('href="'+booking+'"'));
 assert.doesNotMatch(upcoming, /mail\.google\.com|booking_id|confirmation_number|[?&]pin=/i);
 const dining = upcoming.split('id="dining"')[1];
 assert(dining);
-assert.match(messages.nearFood.ko,/21일\(일\).*22일\(월\).*저녁/);
-assert.match(messages.nearFood.en,/Dinner.*Sun.*21.*Mon.*22/);
+const dates = upcoming.split('<dl class="trip-dates">')[1].split('</dl>')[0];
+assert.match(dates, /datetime="2027-03-21"[^>]*data-i18n="sundayMeal"[\s\S]*?href="#fox-hounds">Fox &amp; Hounds/);
+assert.match(dates, /datetime="2027-03-22T13:00:00-05:00"[^>]*data-i18n="mondayVisit"[\s\S]*?https:\/\/www\.holyhill\.com\/basilica\/general-information/);
+assert.match(dining, /id="fox-hounds"[\s\S]*?foxandhoundsrestaurant\.com/);
+assert.match(messages.sundayMeal.ko, /21일.*일.*저녁/);
+assert.match(messages.sundayMeal.en, /Sunday.*21.*dinner/);
+assert.match(messages.mondayVisit.ko, /22일.*월.*오후 1시/);
+assert.match(messages.mondayVisit.en, /Monday.*22.*1:00 pm/);
+for (const lang of ['en','ko']) assert.match(messages.holyHillBasilica[lang], /Holy Hill/);
 for (const key of ['bildaTime','foxTime','sawmillTime']) {
   assert.match(messages[key].ko, /일.*월/);
   assert.match(messages[key].en, /Sun.*Mon/);

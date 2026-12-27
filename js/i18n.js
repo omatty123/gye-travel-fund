@@ -153,13 +153,13 @@
     "ko": "호스트가 정한 체크인 시간에 맞춰 도착해 짐을 풀고, 간식을 먹으며 집을 둘러봐요. 오후에는 다른 일정을 넣지 않아요.",
     "en": "Arrive at the host’s confirmed check-in time, unpack, have a snack, and explore the house. Keep the rest of the afternoon open."
   },
-  "sundayDinnerLabel": {
+  "sundayMealLabel": {
     "ko": "오후 5시 30분쯤 · Fox & Hounds",
     "en": "Around 5:30 p.m. · Fox & Hounds"
   },
-  "sundayDinner": {
-    "ko": "함께하는 첫 저녁 식사. 도착 시간에 맞춰 조정하고, 7명 자리는 미리 예약해요. 아직 예약하지 않았어요.",
-    "en": "Our first dinner together. Adjust the time to suit our arrival and reserve a table for seven in advance. No reservation has been made."
+  "sundayMeal": {
+    "ko": "3월 21일(일) 저녁 식사",
+    "en": "Sunday, March 21 · dinner"
   },
   "sundayHomeLabel": {
     "ko": "저녁 · 다시 숙소로",
@@ -842,8 +842,8 @@
     "en": "View on Booking.com"
   },
   "nearFood": {
-    "ko": "3월 21일(일)·22일(월) 저녁 식사",
-    "en": "Dinner options for Sun, Mar 21 and Mon, Mar 22"
+    "ko": "숙소 근처 식당",
+    "en": "Dining near the house"
   },
   "familyFood": {
     "ko": "세 곳 모두 어린이 메뉴가 있어요. 7인석은 미리 전화로 확인해 주세요.",
@@ -908,6 +908,14 @@
   "allDayMenu": {
     "ko": "종일 메뉴",
     "en": "All-day menu"
+  },
+  "mondayVisit": {
+    "ko": "3월 22일(월) 오후 1시",
+    "en": "Monday, March 22 · 1:00 pm"
+  },
+  "holyHillBasilica": {
+    "ko": "Holy Hill 대성당",
+    "en": "Holy Hill Basilica"
   }
 };
   const valid = value => value === 'en' || value === 'ko';

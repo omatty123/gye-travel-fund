@@ -89,6 +89,21 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
 #bank-viewer button{font-size:1.55rem}
 #bank-viewer h3{font-size:1.08rem}
 .viewer-head,.viewer-foot{display:flex;justify-content:space-between;gap:10px}
+.trip-dates{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin:16px 0 0;padding-top:14px;border-top:1px solid #c6dad0}
+.trip-dates div{display:flex;gap:3px 16px;align-items:baseline;flex-wrap:wrap}
+.trip-dates dt{color:#354d42;font-size:.95rem}
+.trip-dates dd{margin:0;font-size:1.03rem;font-weight:700}
+.trip-dates a{text-decoration-color:#86ada2}
+.trip-dates a:hover{text-decoration-color:currentColor}
+@media screen and (max-width:960px){
+  .trip-dates div{flex-direction:column}
+}
+@media screen and (max-width:600px){
+  .trip-dates{grid-template-columns:1fr;margin-top:12px;padding-top:12px;gap:10px}
+  .trip-dates div{flex-direction:row;justify-content:space-between;gap:2px 8px;line-height:1.6}
+  .trip-dates dt,.trip-dates dd{font-size:.88rem}
+  html[lang=en] .trip-dates div{flex-direction:column}
+}
 #dining{margin-top:24px}
 .dining-heading,.restaurant-name,.restaurant-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
 .dining-heading h3{font-size:1.19rem}
@@ -183,9 +198,9 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .hero-header,#ledger{color:#171717;background:white}
   .page-width{width:100%}
   .hero-actions,.skip-link,#bank-link,.listing-link,.photo-controls,dialog,body>noscript{display:none!important}
-  .hero-top{padding:0 0 8pt}
+  .hero-top{padding:0 0 5pt}
   .hero-top h1{font-size:18pt}
-  #ledger,#spring,#memories{padding:7pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+  #ledger,#spring,#memories{padding:5pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
   #memories{border:0}
   .fund-layout{grid-template-columns:1fr 43%;gap:20pt}
   .family-photo{aspect-ratio:1.59}
@@ -196,13 +211,16 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .fund-summary,.fund-summary>div,.pause{border-color:#bbb}
   .pause{padding-top:6pt;margin-top:7pt}
   .pause svg{display:none}
-  .leading-stay{background:white;padding:10pt;border-color:#aaa}
-  .house-info,.section-heading,#memories-heading{margin-bottom:6pt}
+  .leading-stay{background:white;padding:7pt;border-color:#aaa}
+  .house-info,.section-heading,#memories-heading{margin-bottom:4pt}
   .leading-stay-heading h3,.caption h3,.leading-stay-dates{font-size:11pt}
   .leading-stay-dates{margin:2pt 0}
   .section-heading h2,#memories-heading,.house-total strong{font-size:14pt}
   .leading-stay-facts,.booked,.house-total,figcaption,.caption p{font-size:9pt}
   .house-photo-grid{gap:8pt}
+  .trip-dates{margin-top:4pt;padding-top:4pt;gap:8pt;border-color:#bbb}
+  .trip-dates div{column-gap:5pt}
+  .trip-dates dt,.trip-dates dd,.trip-dates a{font-size:8.5pt;color:black;text-decoration:none}
   #dining{margin-top:7pt}
   .dining-heading h3{font-size:10pt}
   .dining-heading p,.restaurants li,.restaurant-name span{font-size:8pt}
@@ -214,9 +232,9 @@ figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
   .restaurants a{color:black;text-decoration:none}
   .restaurant-links a:not([href^="tel:"]),.restaurant-name+p{display:none}
   .vegetarian{color:black}
-  .room img{aspect-ratio:1.67}
+  .room img{aspect-ratio:1.78}
   .cover{aspect-ratio:1.95}
-  .caption{margin-top:6pt}
+  .caption{margin-top:4pt}
   .house-photo-grid img,.cover,.family-photo,.room{border-radius:4pt}
 }
 
