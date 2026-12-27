@@ -42,12 +42,12 @@
     "en": "March 21–23, 2027 · Booked Hubertus stay →"
   },
   "springTitle": {
-    "ko": "2027년 휴버터스 가족 여행",
-    "en": "Hubertus 2027"
+    "ko": "위스콘신주 휴버터스",
+    "en": "Hubertus, Wisconsin"
   },
   "springGroup": {
-    "ko": "3월 21~23일 · 2박 3일 · 성인 6명과 어린이 1명",
-    "en": "March 21–23 · 2 nights · 6 adults and 1 child"
+    "ko": "2027년 3월 21~23일",
+    "en": "March 21–23, 2027"
   },
   "leadingStatus": {
     "ko": "숙소 예약 완료",
@@ -410,24 +410,24 @@
     "en": "Mom & Dad"
   },
   "contributionsTotal": {
-    "ko": "가) 총 납입액",
-    "en": "a) Total contributions"
+    "ko": "총 납입액",
+    "en": "Total contributions"
   },
   "interest": {
-    "ko": "다) 이자 수입",
-    "en": "c) Interest"
+    "ko": "이자 수입",
+    "en": "Interest"
   },
   "expenses": {
-    "ko": "나) 총 지출액",
-    "en": "b) Total expenses"
+    "ko": "총 지출액",
+    "en": "Total expenses"
   },
   "balance": {
-    "ko": "라) 현재 잔액",
-    "en": "d) Current balance"
+    "ko": "현재 잔액",
+    "en": "Current balance"
   },
   "pastTitle": {
-    "ko": "함께한 여행",
-    "en": "Our trips together"
+    "ko": "지난 여행",
+    "en": "Past trips"
   },
   "pastIntro": {
     "ko": "우리 가족의 여행 기록",
@@ -546,8 +546,8 @@
     "en": "Website"
   },
   "siteDescription": {
-    "ko": "우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록",
-    "en": "Family fund totals, household contributions and trips."
+    "ko": "우리 가족 여행계 결산과 다음 여행, 지난 여행 사진",
+    "en": "Family travel fund update, upcoming trip and past trip photos."
   },
   "mapHouseShort": {
     "ko": "HOUSE HQ",
@@ -742,8 +742,8 @@
     "en": "Menu"
   },
   "fundHeading": {
-    "ko": "1. 회비 결산",
-    "en": "1. Totals"
+    "ko": "여행계 결산",
+    "en": "GYE financial update"
   },
   "familyHeading": {
     "ko": "2. 가족별 납부 현황",
@@ -778,20 +778,20 @@
     "en": "Dominica & Matty"
   },
   "printLedger": {
-    "ko": "결산표 인쇄",
-    "en": "Print summary"
+    "ko": "인쇄",
+    "en": "Print"
   },
   "fundCurrent": {
-    "ko": "세 가족 모두 {start}부터 {month}까지 회비를 다 냈습니다.",
-    "en": "All three households are paid in full for {start} through {month}."
+    "ko": "세 가족 모두 {start}부터 {month}까지 회비를 완납했습니다. (가족당 {amount})",
+    "en": "All three households paid {amount} each for {start} through {month}."
   },
   "fundPause": {
     "ko": "{first}과 {last}에는 회비를 내지 않습니다.",
-    "en": "No payments are due in {first} or {last}."
+    "en": "No dues in {first} or {last}."
   },
   "fundResume": {
-    "ko": "{next}부터 다시 납부합니다.",
-    "en": "Payments resume in {next}."
+    "ko": "{next}부터 가족당 월 {rate}씩 다시 납부합니다.",
+    "en": "Monthly payments of {rate} per household resume in {next}."
   },
   "asOf": {
     "ko": "{date} 기준",
@@ -804,6 +804,18 @@
   "monthCount": {
     "ko": "{count}개월",
     "en": "{count}"
+  },
+  "upcomingHeading": {
+    "ko": "다음 여행",
+    "en": "Upcoming trip"
+  },
+  "fullAlbum": {
+    "ko": "매디슨 사진과 영상",
+    "en": "Madison photos and video"
+  },
+  "viewPhoto": {
+    "ko": "사진 크게 보기",
+    "en": "Enlarge photo"
   }
 };
   const valid = value => value === 'en' || value === 'ko';

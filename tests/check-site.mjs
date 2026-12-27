@@ -55,16 +55,24 @@ for (const stay of catalogue.stays) {
 for (const source of [read('index.html'), read('js/app.js'), i18nSource]) {
   assert.doesNotMatch(source, /previous-stays|stay-list|dogs-only|area-controls|js\/stays\.js|renderStays|possible (?:places|stays)|where should we go|어디로 갈까요|숙소 후보/i);
 }
-assert.match(read('index.html'), /id="leading-stay-heading"/);
+assert.deepEqual([...read('index.html').matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['ledger','spring','memories']);
+assert.doesNotMatch(read('index.html')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|vrbo|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
+assert.match(read('index.html'),/id="viewer"/);
 assert.match(read('index.html'), /id="memories"/);
 for (const language of ['en','ko']) {
-  assert.match(messages.springTitle[language], /Hubertus 2027|2027년 휴버터스/);
-  assert.match(messages.springGroup[language], /March 21–23|3월 21~23일/);
+  assert.match(messages.springTitle[language], /Hubertus|휴버터스/);
+  assert.match(messages.springGroup[language], /March 21–23, 2027|2027년 3월 21~23일/);
   assert.match(messages.leadingStatus[language], /booked|예약 완료/i);
 }
 const fundSource=read('js/fund-data.js');
 const financial = JSON.parse(vm.runInNewContext(fundSource+'\n'+read('js/app.js')+';JSON.stringify({data,totals:calculateFund(data)})',{document:{addEventListener(){}}}));
 const {data, totals} = financial;
+const albums = vm.runInNewContext(fundSource+'\n'+read('js/app.js')+';data.trips.map(photosFor)',{document:{addEventListener(){}}});
+assert.equal(albums[0].length,27);
+assert.equal(albums[1].length,18);
+const photoFiles=albums.flat().map(file=>'../assets/optimized/'+file.split('/').pop().replace(/\.(jpe?g|png)$/i,'.webp'));
+assert.equal(new Set(photoFiles.map(file=>fs.readFileSync(new URL(file,import.meta.url)).toString('base64'))).size,45);
+
 const previous = execFileSync('git', ['show','8b48c1d:js/fund-data.js'], {encoding:'utf8'});
 const baseline = JSON.parse(vm.runInNewContext(previous + ';JSON.stringify(data)'));
 // Retain the trip records and the original contributions. Only fill the previously
@@ -96,4 +104,4 @@ assert(!home.includes('history-toggle') && !home.includes('pending-receipt'));
 const activities=JSON.parse(vm.runInNewContext(read('js/madison.js')+';JSON.stringify(activities)',{I18n:{language:'en'},document:{addEventListener(){}}}));
 assert.equal(activities.length,23);
 assert(activities.every(a=>a.hoursEn&&!/[가-힣]/.test(a.hoursEn)));
-console.log('PASS: all 4 pages bilingual, booked Hubertus house with no shortlist, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
+console.log('PASS: all 4 pages bilingual, three home sections, booked Hubertus house, 45 different photos, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
