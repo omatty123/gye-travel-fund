@@ -45,6 +45,18 @@
     "ko": "2027년 3월 21–23일 · Hubertus 숙소 예약 완료 →",
     "en": "March 21–23, 2027 · Booked Hubertus stay →"
   },
+  "houseExterior": {
+    "ko": "휴버터스 숙소 외관 사진 · Vrbo에서 보기",
+    "en": "Exterior of the Hubertus house · View on Vrbo"
+  },
+  "houseFeatures": {
+    "ko": "침실 3개와 로프트, 게임룸, 숲이 보이는 데크와 야외 화덕이 있는 독채입니다.",
+    "en": "The house has three bedrooms, a loft, a game room, a deck overlooking the woods and a fire pit."
+  },
+  "houseTotal": {
+    "ko": "2박 총 숙박비",
+    "en": "Total for 2 nights"
+  },
   "springTitle": {
     "ko": "위스콘신주 휴버터스",
     "en": "Hubertus, Wisconsin"

@@ -56,7 +56,7 @@ for (const source of [read('index.html'), read('js/app.js'), i18nSource]) {
   assert.doesNotMatch(source, /previous-stays|stay-list|dogs-only|area-controls|js\/stays\.js|renderStays|possible (?:places|stays)|where should we go|어디로 갈까요|숙소 후보/i);
 }
 assert.deepEqual([...read('index.html').matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),['ledger','spring','memories']);
-assert.doesNotMatch(read('index.html')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|vrbo|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
+assert.doesNotMatch(read('index.html')+read('js/app.js'),/leaflet|area-map|directions|itinerary|breakfast|maps\.google|hubertus\.html|madison\.html|trip-details|dinner|아침 식사|길찾기/i);
 assert.match(read('index.html'),/id="viewer"/);
 assert.match(read('index.html'), /id="memories"/);
 for (const language of ['en','ko']) {
@@ -101,6 +101,10 @@ assert.equal(totals.interest,5448);
 const home = read('index.html');
 assert.match(home, /class="family-photo" src="assets\/optimized\/family-hero.webp"/);
 assert.match(home, /data-i18n-alt="familyPortrait"/);
+const upcoming = home.split('<section id="spring"')[1].split('</section>')[0];
+assert(upcoming.includes('3d162984.jpg') && upcoming.includes('media.vrbo.com'));
+assert(upcoming.includes('$1,462.23') && upcoming.includes('data-i18n="houseFeatures"'));
+assert.equal((home.match(/<img [^>]*media\.vrbo\.com/g)||[]).length,1);
 const record = fs.readFileSync(new URL('../assets/optimized/balance-2026-12-26.png',import.meta.url));
 assert.deepEqual([record.readUInt32BE(16),record.readUInt32BE(20)],[648,181]);
 assert.match(home, /data-as-of="2026-12-26" data-cents="206726"/);
