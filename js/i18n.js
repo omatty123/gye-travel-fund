@@ -1,6 +1,10 @@
 // Shared English/Korean preference for every page. No translation service required.
 (() => {
   const messages = {
+  "familyPortrait": {
+    "ko": "밀워키 여행에서 온 가족과 반려견 두 마리가 함께 찍은 사진",
+    "en": "Our family with both dogs on our trip to Milwaukee"
+  },
   "siteTitle": {
     "ko": "우리 가족 여행 계",
     "en": "Our Family Travel Fund"

@@ -32,7 +32,8 @@ const madisonPhotos = [
 ];
 // The four older Madison filenames contain the same photos as madison-new-1 through 4.
 const photosFor = trip => trip.id === 'madison'
-  ? [...madisonPhotos, ...trip.photos.filter(file => !/\/madison-[1-4]\.jpg$/.test(file))] : trip.photos;
+  ? [...madisonPhotos, ...trip.photos.filter(file => !/\/madison-[1-4]\.jpg$/.test(file))]
+  : [...trip.photos].sort((a,b) => Number(b.endsWith('/photo-3.jpg')) - Number(a.endsWith('/photo-3.jpg')));
 
 // The optimized images do not retain the camera's orientation metadata.
 const displayAngle = file => {
@@ -60,6 +61,16 @@ function renderFund() {
   const month = value => formatDate(value, {year:'numeric', month:'long'});
   const text = (id, value) => { document.getElementById(id).textContent = value; };
   for (const key of ['contributions','expenses','interest','balance']) text(key, money(totals[key]));
+  // Use the bank image only for the exact statement date and reconciled amount.
+  const record = document.getElementById('balance-record');
+  const displayRecord = () => {
+    const matches = record.naturalWidth > 0 && data.asOf === record.dataset.asOf
+      && totals.balance === Number(record.dataset.cents) && totals.balance === cents(data.savingsBalance);
+    record.closest('.balance-row').classList.toggle('with-record',matches);
+  };
+  record.onload = displayRecord;
+  record.onerror = displayRecord;
+  displayRecord();
   const date = document.getElementById('ledger-date');
   date.dateTime = data.asOf;
   date.textContent = t('asOf').replace('{date}', formatDate(data.asOf, {dateStyle:'long'}));
