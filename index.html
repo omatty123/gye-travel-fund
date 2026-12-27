@@ -1,49 +1,91 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <script src="js/i18n.js?v=20261020-holy-hill"></script>
+  <script src="js/i18n.js?v=20261226-fund"></script>
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/shared.css?v=20260913-lang1">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="siteTitle">우리 가족 여행 계</title>
-  <meta data-i18n-content="siteDescription" name="description" content="가족 여행 계 회비, 여행 기록, 그리고 2027년 3월 위스콘신 숙소 후보.">
+  <meta data-i18n-content="siteDescription" name="description" content="우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='white'/%3E%3Cg fill='none' stroke='%23222222' stroke-width='2.3' stroke-linejoin='round'%3E%3Crect x='3' y='9' width='26' height='18' rx='3'/%3E%3Cpath d='M11 9V5h10v4M9 10v16M23 10v16'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="여행 계">
   <meta data-i18n-content="siteTitle" property="og:title" content="우리 가족 여행 계">
-  <meta data-i18n-content="siteDescription" property="og:description" content="함께 모아, 함께 떠나요. 2027년 3월 위스콘신 여행을 준비해요.">
+  <meta data-i18n-content="siteDescription" property="og:description" content="우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록">
   <meta property="og:image" content="https://omatty123.github.io/gye-travel-fund/assets/images/family-hero.jpg">
   <meta property="og:url" content="https://omatty123.github.io/gye-travel-fund/">
   <meta property="og:type" content="website">
+  <meta data-i18n-content="siteTitle" name="twitter:title" content="우리 가족 여행 계">
+  <meta data-i18n-content="siteDescription" name="twitter:description" content="우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://omatty123.github.io/gye-travel-fund/assets/images/family-hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/home.css?v=20261020-house-address">
-  <script src="js/fund-data.js?v=20260913" defer></script>
+  <link rel="stylesheet" href="css/home.css?v=20261226-fund">
+  <script src="js/fund-data.js?v=20261226-fund" defer></script>
   <script src="js/stays.js?v=20260913-research2" defer></script>
-  <script src="js/app.js?v=20260913-research2" defer></script>
+  <script src="js/app.js?v=20261226-fund" defer></script>
   <script src="assets/vendor/leaflet/leaflet.js" defer></script>
   <script src="js/area-map.js?v=20261020-holy-hill" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
-  <header class="hero-header"><div class="page-width">
-    <div class="hero-top">
-      <div><h1 data-i18n="siteTitle">우리 가족 여행 계</h1><p class="hero-subtitle" data-i18n="subtitle">함께 모아, 함께 떠나요</p></div>
-      <div class="hero-actions"><div class="language-switch" data-language-switch role="group" aria-label="언어 선택"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">ENG</button><button type="button" data-language="ko" lang="ko" aria-label="한국어" aria-pressed="true">KOR</button></div><nav aria-label="주요 메뉴" data-i18n-aria-label="mainNav"><a href="hubertus.html" data-i18n="currentTrip">이번 여행 →</a><a href="#ledger" data-i18n="ledger">회비 내역</a><a href="#memories" data-i18n="memories">여행 기록</a></nav></div>
+  <header class="fund-header page-width">
+    <h1 data-i18n="siteTitle">우리 가족 여행 계</h1>
+    <div class="language-switch" data-language-switch role="group" aria-label="언어 선택">
+      <button type="button" data-language="ko" lang="ko" aria-label="한국어" aria-pressed="true">한국어</button>
+      <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">English</button>
     </div>
-    <div class="fund-layout">
-      <div class="fund-total"><p data-i18n="fundBalance">여행 계 잔액</p><strong id="balance">계산 중</strong><p class="fund-note" id="pending-receipt"></p><a class="spring-link" href="hubertus.html" data-i18n="currentTrip">이번 여행 →</a></div>
-      <details class="reconciliation" open><summary data-i18n="reconcile">잔액 확인</summary><dl id="bank-reconciliation"></dl><p class="reconciliation-note" data-i18n="reconcileNote">은행에 도착한 금액과 가족이 납부를 확인한 금액을 구분해 기록해요.</p></details>
-    </div>
-  </div></header>
+    <nav aria-label="주요 메뉴" data-i18n-aria-label="mainNav">
+      <a href="#ledger" data-i18n="ledger">회비 내역</a>
+      <a href="hubertus.html" data-i18n="currentTrip">이번 여행 →</a>
+      <a href="#memories" data-i18n="memories">여행 기록</a>
+    </nav>
+    <button type="button" id="print-ledger">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
+      <span data-i18n="printLedger">결산표 인쇄</span>
+    </button>
+  </header>
   <main id="main" class="page-width">
+    <section id="ledger" aria-labelledby="ledger-heading">
+      <div class="fund-heading">
+        <h2 id="ledger-heading" data-i18n="fundHeading">1. 회비 결산</h2>
+        <time id="ledger-date"></time>
+      </div>
+      <dl class="fund-summary">
+        <div><dt data-i18n="contributionsTotal">가) 총 납입액</dt><dd id="contributions"></dd></div>
+        <div><dt data-i18n="expenses">나) 총 지출액</dt><dd id="expenses"></dd></div>
+        <div><dt data-i18n="interest">다) 이자 수입</dt><dd id="interest"></dd></div>
+        <div><dt data-i18n="balance">라) 현재 잔액</dt><dd id="balance"></dd></div>
+      </dl>
+      <div class="fund-heading">
+        <h2 id="family-heading" data-i18n="familyHeading">2. 가족별 납부 현황</h2>
+        <p id="monthly-rate"></p>
+      </div>
+      <table aria-labelledby="family-heading">
+        <colgroup><col><col><col><col></colgroup>
+        <thead><tr>
+          <th scope="col" data-i18n="familyLabel">가족</th>
+          <th scope="col" data-i18n="monthsCovered">납부 개월 수</th>
+          <th scope="col" data-i18n="credited">납부 인정액</th>
+          <th scope="col" data-i18n="amountDue">미납액</th>
+        </tr></thead>
+        <tbody id="contribution-body"></tbody>
+        <tfoot><tr>
+          <th colspan="2" scope="row" data-i18n="allFamilies">합계</th>
+          <td id="credited-total"></td><td id="due-total"></td>
+        </tr></tfoot>
+      </table>
+      <div class="fund-notes">
+        <p id="paid-through"></p>
+        <p><span id="pause-dates"></span> <strong id="resume-date"></strong></p>
+      </div>
+    </section>
     <section id="spring" aria-labelledby="spring-heading">
-      <div class="section-heading"><div><h2 id="spring-heading" data-i18n="springTitle">다음 봄, 어디로 갈까요?</h2><p data-i18n="springGroup">2027년 3월 · 성인 6명 + 아이 1명 · 위스콘신</p></div></div>
+      <div class="section-heading"><div><h2 id="spring-heading" data-i18n="springTitle">휴버터스 가족 여행</h2><p data-i18n="springGroup">2027년 3월 21~23일 · 성인 6명과 어린이 1명</p></div></div>
       <article class="leading-stay" aria-labelledby="leading-stay-heading">
         <div class="leading-stay-heading">
           <h3 id="leading-stay-heading" lang="en">Eclectic Hubertus Home w/ Game Room &amp; Fire Pit!</h3>
@@ -186,24 +228,17 @@
           <p class="plan-note" data-i18n="areaChecked">2026년 10월 20일 공식 정보 확인. 시간은 미국 중부시간이며, 2027년 3월 방문 전에 다시 확인해 주세요.</p>
         </article>
       </div>
-      <div class="section-heading researched-heading"><h3 data-i18n="otherOptions">기존에 조사한 다른 숙소</h3><span class="research-status" id="research-status"></span></div>
-      <p class="section-intro" data-i18n="springIntro">도시, 작은 마을, 호숫가와 숲속 숙소를 함께 비교해요. 숙소·관리업체의 공식 웹사이트와 Vrbo 등 여러 출처에서 성인 6명과 아이 1명의 잠자리, 반려견 동반 규정을 확인했어요. 각 후보의 근거 링크도 함께 볼 수 있어요.</p>
-      <p class="booking-note" data-i18n="bookingNote">아래 8개 후보는 2026년 9월 13일 확인한 숙소 정보예요. 2027년 3월 예약 가능 여부와 총요금은 아직 확인하지 않았어요.</p>
-      <div id="area-controls" class="area-controls" role="group" data-i18n-aria-label="areaFilter"></div>
-      <label class="pet-filter"><input id="dogs-only" type="checkbox" checked aria-controls="stay-list" aria-describedby="pet-filter-note"><span data-i18n="dogsOnly">반려견 동반이 가능한 숙소만 보기</span></label>
-      <p id="pet-filter-note" class="pet-filter-note" data-i18n="petFilterNote">반려견 동반 가능 여부가 확인된 숙소만 표시해요. 마릿수·크기 제한과 추가 요금은 예약 전에 확인해 주세요.</p>
-      <p id="stay-count" class="stay-count" role="status"></p>
-      <div id="stay-list"></div>
-      <p class="season-note" data-i18n="seasonNote">3월에는 호숫가 산책과 실내에서 함께 보내는 시간을 중심으로 생각해요. 수영·보트·야외 시설 운영은 별도 확인이 필요해요. 숙소 사진은 각 소유주·관리업체의 등록 페이지에서 제공해요.</p>
-    </section>
-    <section id="ledger" aria-labelledby="ledger-heading">
-      <div class="section-heading"><div><h2 id="ledger-heading" data-i18n="ledger">회비 내역</h2><p data-i18n="ledgerDate">가족별 매월 $50 · 2026년 9월 13일 업데이트</p></div><button id="history-toggle" type="button" aria-expanded="false" aria-controls="contribution-body">2025년 내역도 보기</button></div>
-      <p id="ledger-legend" class="ledger-legend" data-i18n="legend">✓ 납부 확인 · — 아직 기록 없음 (미납 확정 아님) · 예정: 다음 달</p>
-      <div class="table-scroll" role="region" aria-label="가족별 월 회비 내역" data-i18n-aria-label="tableLabel" tabindex="0"><table aria-describedby="ledger-legend">
-        <caption class="sr-only" data-i18n="tableCaption">가족별 월 회비 납부 확인과 누적 회비. 누적 회비는 이자와 여행비를 반영하기 전 금액입니다.</caption>
-        <thead><tr><th scope="col" data-i18n="month">월</th><th scope="col" data-i18n="parents">부모님</th><th scope="col">Joe / Heejin</th><th scope="col">Dom / Matty</th><th scope="col" data-i18n="contributionsTotal">누적 회비</th></tr></thead><tbody id="contribution-body"></tbody>
-      </table></div>
-      <dl class="fund-equation" id="fund-equation"></dl>
+      <details class="previous-stays">
+        <summary><span data-i18n="otherOptions">기존에 조사한 다른 숙소</span><span class="research-status" id="research-status"></span></summary>
+        <p class="section-intro" data-i18n="springIntro">도시, 작은 마을, 호숫가와 숲속 숙소를 함께 비교해요. 숙소·관리업체의 공식 웹사이트와 Vrbo 등 여러 출처에서 성인 6명과 아이 1명의 잠자리, 반려견 동반 규정을 확인했어요. 각 후보의 근거 링크도 함께 볼 수 있어요.</p>
+        <p class="booking-note" data-i18n="bookingNote">아래 8개 후보는 2026년 9월 13일 확인한 숙소 정보예요. 2027년 3월 예약 가능 여부와 총요금은 아직 확인하지 않았어요.</p>
+        <div id="area-controls" class="area-controls" role="group" data-i18n-aria-label="areaFilter"></div>
+        <label class="pet-filter"><input id="dogs-only" type="checkbox" checked aria-controls="stay-list" aria-describedby="pet-filter-note"><span data-i18n="dogsOnly">반려견 동반이 가능한 숙소만 보기</span></label>
+        <p id="pet-filter-note" class="pet-filter-note" data-i18n="petFilterNote">반려견 동반 가능 여부가 확인된 숙소만 표시해요. 마릿수·크기 제한과 추가 요금은 예약 전에 확인해 주세요.</p>
+        <p id="stay-count" class="stay-count" role="status"></p>
+        <div id="stay-list"></div>
+        <p class="season-note" data-i18n="seasonNote">3월에는 호숫가 산책과 실내에서 함께 보내는 시간을 중심으로 생각해요. 수영·보트·야외 시설 운영은 별도 확인이 필요해요. 숙소 사진은 각 소유주·관리업체의 등록 페이지에서 제공해요.</p>
+      </details>
     </section>
     <section id="memories" aria-labelledby="memories-heading"><div class="section-heading"><div><h2 id="memories-heading" data-i18n="pastTitle">함께한 여행</h2><p data-i18n="pastIntro">우리 가족의 여행 기록</p></div></div><div class="trip-cards" id="trip-grid"></div></section>
   </main>

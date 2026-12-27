@@ -9,10 +9,6 @@
     "ko": "장소 설명 닫기",
     "en": "Close popup"
   },
-  "subtitle": {
-    "ko": "함께 모아, 함께 떠나요",
-    "en": "Save together. Travel together."
-  },
   "skip": {
     "ko": "본문으로 건너뛰기",
     "en": "Skip to content"
@@ -27,7 +23,7 @@
   },
   "ledger": {
     "ko": "회비 내역",
-    "en": "Contributions"
+    "en": "Fund"
   },
   "memories": {
     "ko": "여행 기록",
@@ -45,21 +41,13 @@
     "ko": "2027년 3월 21–23일 · Hubertus 숙소 예약 완료 →",
     "en": "March 21–23, 2027 · Booked Hubertus stay →"
   },
-  "reconcile": {
-    "ko": "잔액 확인",
-    "en": "Balance breakdown"
-  },
-  "reconcileNote": {
-    "ko": "은행에 도착한 금액과 가족이 납부를 확인한 금액을 구분해 기록해요.",
-    "en": "Bank-statement funds and family-confirmed payments are recorded separately."
-  },
   "springTitle": {
-    "ko": "다음 봄, 어디로 갈까요?",
-    "en": "Where shall we go next spring?"
+    "ko": "휴버터스 가족 여행",
+    "en": "Family trip to Hubertus"
   },
   "springGroup": {
-    "ko": "2027년 3월 · 성인 6명 + 아이 1명 · 위스콘신",
-    "en": "March 2027 · 6 adults + 1 child · Wisconsin"
+    "ko": "2027년 3월 21~23일 · 성인 6명과 어린이 1명",
+    "en": "March 21–23, 2027 · 6 adults and 1 child"
   },
   "springIntro": {
     "ko": "도시, 작은 마을, 호숫가와 숲속 숙소를 함께 비교해요. 숙소·관리업체의 공식 웹사이트와 Vrbo 등 여러 출처에서 성인 6명과 아이 1명의 잠자리, 반려견 동반 규정을 확인했어요. 각 후보의 근거 링크도 함께 볼 수 있어요.",
@@ -441,53 +429,25 @@
     "ko": "3월에는 호숫가 산책과 실내에서 함께 보내는 시간을 중심으로 생각해요. 수영·보트·야외 시설 운영은 별도 확인이 필요해요. 숙소 사진은 각 소유주·관리업체의 등록 페이지에서 제공해요.",
     "en": "For March, think shoreline walks and time together indoors. Swimming, boats, and outdoor facilities need separate seasonal checks. Property photos come from the owner or manager’s listing."
   },
-  "ledgerDate": {
-    "ko": "가족별 매월 $50 · 2026년 9월 13일 업데이트",
-    "en": "$50 per family each month · Updated September 13, 2026"
-  },
-  "showHistory": {
-    "ko": "2025년 내역도 보기",
-    "en": "Include 2025 history"
-  },
-  "hideHistory": {
-    "ko": "2026년만 보기",
-    "en": "Show 2026 only"
-  },
-  "legend": {
-    "ko": "✓ 납부 확인 · — 아직 기록 없음 (미납 확정 아님) · 예정: 다음 달",
-    "en": "✓ Payment confirmed · — Not yet recorded (not confirmed unpaid) · Upcoming: future month"
-  },
-  "tableLabel": {
-    "ko": "가족별 월 회비 내역",
-    "en": "Monthly contributions by family"
-  },
-  "tableCaption": {
-    "ko": "가족별 월 회비 납부 확인과 누적 회비. 누적 회비는 이자와 여행비를 반영하기 전 금액입니다.",
-    "en": "Monthly payment confirmations and cumulative contributions by family. Cumulative contributions exclude interest and trip expenses."
-  },
-  "month": {
-    "ko": "월",
-    "en": "Month"
-  },
   "parents": {
     "ko": "부모님",
     "en": "Mom & Dad"
   },
   "contributionsTotal": {
-    "ko": "누적 회비",
-    "en": "Contributions to date"
+    "ko": "가) 총 납입액",
+    "en": "a) Total contributions"
   },
   "interest": {
-    "ko": "이자",
-    "en": "Interest"
+    "ko": "다) 이자 수입",
+    "en": "c) Interest"
   },
   "expenses": {
-    "ko": "여행비",
-    "en": "Trip expenses"
+    "ko": "나) 총 지출액",
+    "en": "b) Total expenses"
   },
   "balance": {
-    "ko": "계 잔액",
-    "en": "Fund balance"
+    "ko": "라) 현재 잔액",
+    "en": "d) Current balance"
   },
   "pastTitle": {
     "ko": "함께한 여행",
@@ -520,42 +480,6 @@
   "language": {
     "ko": "언어 선택",
     "en": "Choose language"
-  },
-  "pendingParents": {
-    "ko": "부모님 7–10월 회비",
-    "en": "Mom & Dad · July–October contributions"
-  },
-  "pendingIncluded": {
-    "ko": "입금 예정액 포함",
-    "en": "included as incoming funds"
-  },
-  "incoming": {
-    "ko": "입금 예정",
-    "en": "Incoming"
-  },
-  "statement": {
-    "ko": "은행 명세서",
-    "en": "Bank statement"
-  },
-  "joeJuly": {
-    "ko": "Joe 7월 회비 · 가족 확인",
-    "en": "Joe · July payment, family confirmed"
-  },
-  "mismatch": {
-    "ko": "회비 기록과 은행 확인 내역의 차이를 확인해 주세요.",
-    "en": "Please check the difference between the contribution record and bank reconciliation."
-  },
-  "paid": {
-    "ko": "납부 확인",
-    "en": "Payment confirmed"
-  },
-  "upcoming": {
-    "ko": "예정",
-    "en": "Upcoming"
-  },
-  "unrecorded": {
-    "ko": "기록 확인 필요",
-    "en": "Not yet recorded"
   },
   "beds": {
     "ko": "잠자리",
@@ -730,8 +654,8 @@
     "en": "Enter your actual March 2027 dates, guests, and dogs on the booking site. Default dates may differ; availability and total prices remain unchecked."
   },
   "siteDescription": {
-    "ko": "가족 여행 회비, 여행 기록, 2027년 3월 위스콘신의 도시·마을·호숫가 숙소 후보.",
-    "en": "Family travel contributions, memories, and city, small-town, and lakeside stays for March 2027 in Wisconsin."
+    "ko": "우리 가족 여행 계 결산, 가족별 회비 납부 내역과 여행 기록",
+    "en": "Family fund totals, household contributions and trips."
   },
   "viewProperty": {
     "ko": "숙소 보기",
@@ -948,6 +872,70 @@
   "compactDinnerMenu": {
     "ko": "메뉴",
     "en": "Menu"
+  },
+  "fundHeading": {
+    "ko": "1. 회비 결산",
+    "en": "1. Totals"
+  },
+  "familyHeading": {
+    "ko": "2. 가족별 납부 현황",
+    "en": "2. Contributions by household"
+  },
+  "familyLabel": {
+    "ko": "가족",
+    "en": "Household"
+  },
+  "monthsCovered": {
+    "ko": "납부 개월 수",
+    "en": "Months credited"
+  },
+  "credited": {
+    "ko": "납부 인정액",
+    "en": "Amount credited"
+  },
+  "amountDue": {
+    "ko": "미납액",
+    "en": "Amount due"
+  },
+  "allFamilies": {
+    "ko": "합계",
+    "en": "Total"
+  },
+  "joeFamily": {
+    "ko": "조·희진·벤",
+    "en": "Joe, Heejin & Ben"
+  },
+  "domFamily": {
+    "ko": "도미니카·매티",
+    "en": "Dominica & Matty"
+  },
+  "printLedger": {
+    "ko": "결산표 인쇄",
+    "en": "Print summary"
+  },
+  "fundCurrent": {
+    "ko": "세 가족 모두 {start}부터 {month}까지 회비를 다 냈습니다.",
+    "en": "All three households are paid in full for {start} through {month}."
+  },
+  "fundPause": {
+    "ko": "{first}과 {last}에는 회비를 내지 않습니다.",
+    "en": "No payments are due in {first} or {last}."
+  },
+  "fundResume": {
+    "ko": "{next}부터 다시 납부합니다.",
+    "en": "Payments resume in {next}."
+  },
+  "asOf": {
+    "ko": "{date} 기준",
+    "en": "As of {date}"
+  },
+  "monthlyDues": {
+    "ko": "한 가족당 월 {amount}달러",
+    "en": "{amount} per household per month"
+  },
+  "monthCount": {
+    "ko": "{count}개월",
+    "en": "{count}"
   }
 };
   const valid = value => value === 'en' || value === 'ko';

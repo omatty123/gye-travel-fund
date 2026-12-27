@@ -1,14 +1,17 @@
 // Data
 const data = {
-  confirmedOutsideStatement: [{ label: "Joe 7월 회비 · 가족 확인", amount: 50 }],
-  bankStatement: { balance: 1454.07, date: "2026-09-02" },
-  pendingReceipt: { amount: 200, label: "부모님 7–10월 회비" },
+  asOf: "2026-12-26",
+  savingsBalance: 2067.26,
+  monthlyAmount: 50,
+  monthsOff: ["2026-12", "2027-01"],
   interest: [
     { label: "2025 이자", amount: 19.47 },
-    { label: "2026 이자 (1-8월)", amount: 21.82 }
+    { label: "2026 이자 (1-8월)", amount: 21.82 },
+    { label: "2026 이자 (9-11월)", amount: 13.19 }
   ],
   parties: ["아버지 어머니", "Joe/Heejin/Ben", "Dominica/Matty"],
   partiesShort: ["부모님", "Joe", "Dom"],
+  // Months credited by the family, not individual bank transactions.
   contributions: [
     { m: "2025-04", p: [1,1,1] },
     { m: "2025-05", p: [1,1,1] },
@@ -26,9 +29,10 @@ const data = {
     { m: "2026-05", p: [1,1,1] },
     { m: "2026-06", p: [1,1,1] },
     { m: "2026-07", p: [1,1,1] },
-    { m: "2026-08", p: [1,0,1] },
-    { m: "2026-09", p: [1,0,1] },
-    { m: "2026-10", p: [1,0,0] }
+    { m: "2026-08", p: [1,1,1] },
+    { m: "2026-09", p: [1,1,1] },
+    { m: "2026-10", p: [1,1,1] },
+    { m: "2026-11", p: [1,1,1] }
   ],
   trips: [
     {

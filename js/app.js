@@ -6,7 +6,6 @@ const t = key => I18n.t(key);
 const local = value => value[I18n.language];
 const translated = key => escapeHTML(t(key));
 const external = ' target="_blank" rel="noopener noreferrer"';
-let showHistory = false;
 let selectedArea = 'all';
 let dogsOnly = true;
 const imgIdx = {};
@@ -15,48 +14,48 @@ const tripCopy = {
   milwaukee: {en:{title:'Milwaukee — where our fund began',date:'March 27–28, 2025',memory:'This is where our family travel fund began.'},ko:{title:'밀워키 — 계의 시작',date:'2025년 3월 27–28일',memory:'이곳에서 우리 가족 여행 계가 시작되었습니다'}}
 };
 function calculateFund(fund) {
-  const contributions = fund.contributions.reduce((sum,row) => sum + row.p.reduce((a,b)=>a+b,0)*5000,0);
-  const interest = fund.interest.reduce((sum,row) => sum+cents(row.amount),0);
-  const expenses = fund.trips.reduce((sum,trip) => sum+cents(trip.cost||0),0);
-  return {contributions,interest,expenses,balance:contributions+interest-expenses};
+  const monthly = cents(fund.monthlyAmount);
+  const households = fund.parties.map((_, i) => {
+    const months = fund.contributions.reduce((n, row) => n + row.p[i], 0);
+    return {months, credited: months * monthly, due: (fund.contributions.length - months) * monthly};
+  });
+  const contributions = households.reduce((sum, row) => sum + row.credited, 0);
+  const interest = fund.interest.reduce((sum, row) => sum + cents(row.amount), 0);
+  const expenses = fund.trips.reduce((sum, trip) => sum + cents(trip.cost || 0), 0);
+  return {households, contributions, interest, expenses, balance: contributions + interest - expenses};
 }
+
 function renderFund() {
   const totals = calculateFund(data);
-  document.getElementById('balance').textContent = money(totals.balance);
-  document.getElementById('pending-receipt').textContent = `${t('pendingParents')} ${money(cents(data.pendingReceipt.amount))} · ${t('pendingIncluded')}`;
-  const bankRows = [
-    {label:t('statement')+' · '+data.bankStatement.date,amount:cents(data.bankStatement.balance)},
-    ...data.confirmedOutsideStatement.map(row=>({label:t('joeJuly'),amount:cents(row.amount)})),
-    {label:t('pendingParents')+' · '+t('incoming'),amount:cents(data.pendingReceipt.amount)}
-  ];
-  document.getElementById('bank-reconciliation').innerHTML = bankRows.map((row,i)=>`<div><dt>${escapeHTML(row.label)}</dt><dd>${i?'+':''}${money(row.amount)}</dd></div>`).join('');
-  document.querySelector('.reconciliation-warning')?.remove();
-  if (bankRows.reduce((sum,row)=>sum+row.amount,0)!==totals.balance) {
-    const warning = document.createElement('p');
-    warning.className = 'reconciliation-warning'; warning.textContent = t('mismatch');
-    document.querySelector('.reconciliation').append(warning);
-  }
-  document.getElementById('fund-equation').innerHTML = [['contributionsTotal',totals.contributions],['interest',totals.interest],['expenses',-totals.expenses],['balance',totals.balance]].map(([key,amount])=>`<div><dt>${translated(key)}</dt><dd>${money(amount)}</dd></div>`).join('');
+  const lang = I18n.language === 'ko' ? 'ko-KR' : 'en-US';
+  const formatDate = (value, options) => new Date(value).toLocaleDateString(lang, {...options, timeZone:'UTC'});
+  const month = value => formatDate(value, {year:'numeric', month:'long'});
+  const text = (id, value) => { document.getElementById(id).textContent = value; };
+  for (const key of ['contributions','expenses','interest','balance']) text(key, money(totals[key]));
+  const date = document.getElementById('ledger-date');
+  date.dateTime = data.asOf;
+  date.textContent = t('asOf').replace('{date}', formatDate(data.asOf, {dateStyle:'long'}));
+  const rate = I18n.language === 'ko' ? data.monthlyAmount : '$' + data.monthlyAmount;
+  text('monthly-rate', t('monthlyDues').replace('{amount}', rate));
+  const names = ['parents','joeFamily','domFamily'];
+  const count = n => t('monthCount').replace('{count}', n);
+  const sum = field => totals.households.reduce((value, row) => value + row[field], 0);
+  document.getElementById('contribution-body').innerHTML = totals.households.map((row, i) =>
+    `<tr><th scope="row">${translated(names[i])}</th><td>${count(row.months)}</td><td>${money(row.credited)}</td><td>${money(row.due)}</td></tr>`
+  ).join('');
+  text('credited-total', money(totals.contributions));
+  text('due-total', money(sum('due')));
+  const current = sum('due') === 0 && totals.balance === cents(data.savingsBalance);
+  text('paid-through', current ? t('fundCurrent')
+    .replace('{start}', month(data.contributions[0].m))
+    .replace('{month}', month(data.contributions.at(-1).m)) : '');
+  const first = data.monthsOff[0], last = data.monthsOff.at(-1);
+  const next = new Date(last);
+  next.setUTCMonth(next.getUTCMonth() + 1);
+  text('pause-dates', t('fundPause').replace('{first}', month(first)).replace('{last}', month(last)));
+  text('resume-date', t('fundResume').replace('{next}', month(next)));
 }
-function renderLedger() {
-  let cumulative = 0;
-  const rows = data.contributions.map(row=>{cumulative+=row.p.reduce((a,b)=>a+b,0)*5000;return {...row,cumulative};});
-  const currentMonth = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Chicago'}).slice(0,7);
-  const parties = [t('parents'),'Joe / Heejin / Ben','Dominica / Matty'];
-  document.getElementById('contribution-body').innerHTML = rows.filter(row=>showHistory||row.m>='2026-01').reverse().map(row=>{
-    const [year,month] = row.m.split('-');
-    const label = new Intl.DateTimeFormat(I18n.language==='ko'?'ko-KR':'en-US',{year:'numeric',month:'short',timeZone:'UTC'}).format(new Date(Date.UTC(Number(year),Number(month)-1,1)));
-    const payments = row.p.map((paid,i)=>{
-      const future = row.m>currentMonth;
-      const status = t(paid?'paid':future?'upcoming':'unrecorded');
-      return `<td><span class="${paid?'paid':'unrecorded'}" aria-label="${escapeHTML(parties[i]+' · '+status)}">${paid?'✓':future?translated('upcoming'):'—'}</span></td>`;
-    }).join('');
-    return `<tr><th scope="row">${label}</th>${payments}<td class="numeric">${money(row.cumulative)}</td></tr>`;
-  }).join('');
-  const toggle = document.getElementById('history-toggle');
-  toggle.textContent = t(showHistory?'hideHistory':'showHistory');
-  toggle.setAttribute('aria-expanded',String(showHistory));
-}
+
 function renderAreaControls() {
   const options = [{id:'all',name:{ko:t('allAreas'),en:t('allAreas')}},...regions];
   const controls = document.getElementById('area-controls');
@@ -144,10 +143,10 @@ function cycleImg(id,direction) {
   img.alt = local(tripCopy[id]).title+' · '+t('photo')+' '+(imgIdx[id]+1);
   document.getElementById('count-'+id).textContent = (imgIdx[id]+1)+' / '+trip.photos.length;
 }
-function renderHome() {renderFund();renderLedger();renderAreaControls();renderStays();renderTrips();}
+function renderHome() {renderFund();renderAreaControls();renderStays();renderTrips();}
 document.addEventListener('DOMContentLoaded',()=>{
   renderHome();
   document.getElementById('dogs-only').addEventListener('change',event=>{dogsOnly=event.target.checked;renderStays();});
-  document.getElementById('history-toggle').addEventListener('click',()=>{showHistory=!showHistory;renderLedger();});
+  document.getElementById('print-ledger').addEventListener('click', () => window.print());
 });
 document.addEventListener('languagechange',renderHome);

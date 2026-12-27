@@ -61,11 +61,36 @@ for (const language of ['en','ko']) {
 }
 const fundSource=read('js/fund-data.js');
 const financial = JSON.parse(vm.runInNewContext(fundSource+'\n'+read('js/app.js')+';JSON.stringify({data,totals:calculateFund(data)})',{document:{addEventListener(){}}}));
-assert.equal(financial.totals.balance,170407);
-assert.equal(financial.totals.contributions,265000);
-const previous=execFileSync('git',['show','8b48c1d:js/fund-data.js'],{encoding:'utf8'});
-assert.equal(fundSource,previous,'Financial data changed during localization');
+const {data, totals} = financial;
+const previous = execFileSync('git', ['show','8b48c1d:js/fund-data.js'], {encoding:'utf8'});
+const baseline = JSON.parse(vm.runInNewContext(previous + ';JSON.stringify(data)'));
+// Retain the trip records and the original contributions. Only fill the previously
+// unassigned months and extend the ledger through the family-approved cutoff.
+assert.deepEqual(data.trips, baseline.trips);
+assert.deepEqual(data.parties, baseline.parties);
+assert.deepEqual(data.partiesShort, baseline.partiesShort);
+assert.deepEqual(data.interest.slice(0, baseline.interest.length), baseline.interest);
+assert.deepEqual(data.contributions.slice(0, 16), baseline.contributions.slice(0, 16));
+baseline.contributions.forEach(({m,p}, i) => {
+  assert.equal(data.contributions[i].m, m);
+  p.forEach((credit,j) => assert(data.contributions[i].p[j] >= credit));
+});
+assert.deepEqual(data.contributions,Array.from({length:20},(_,i)=>({
+  m:new Date(Date.UTC(2025,3+i,1)).toISOString().slice(0,7),p:[1,1,1]
+})));
+assert.equal(data.asOf,'2026-12-26');
+assert.equal(data.monthlyAmount,50);
+assert.deepEqual(data.monthsOff,['2026-12','2027-01']);
+assert.deepEqual(totals.households,Array(3).fill({months:20,credited:100000,due:0}));
+assert.equal(totals.balance,206726);
+assert.equal(totals.balance,Math.round(data.savingsBalance*100));
+assert.equal(totals.contributions,300000);
+assert.equal(totals.expenses,98722);
+assert.equal(totals.interest,5448);
+const home = read('index.html');
+assert(home.indexOf('id="ledger"') > 0 && home.indexOf('id="ledger"') < home.indexOf('id="spring"'));
+assert(!home.includes('history-toggle') && !home.includes('pending-receipt'));
 const activities=JSON.parse(vm.runInNewContext(read('js/madison.js')+';JSON.stringify(activities)',{I18n:{language:'en'},document:{addEventListener(){}}}));
 assert.equal(activities.length,23);
 assert(activities.every(a=>a.hoursEn&&!/[가-힣]/.test(a.hoursEn)));
-console.log('PASS: all 4 pages bilingual, 8 dog-friendly stays in 4 areas with multiple primary sources, exact property links, 23 translated schedules, unchanged $1,704.07 fund, and JavaScript syntax.');
+console.log('PASS: all 4 pages bilingual, 8 dog-friendly stays in 4 areas with multiple primary sources, exact property links, 23 translated schedules, reconciled $2,067.26 fund, and JavaScript syntax.');
