@@ -842,12 +842,12 @@
     "en": "View on Booking.com"
   },
   "nearFood": {
-    "ko": "숙소 근처 식당",
-    "en": "Dining near the house"
+    "ko": "3월 21일(일)·22일(월) 저녁 식사",
+    "en": "Dinner options for Sun, Mar 21 and Mon, Mar 22"
   },
   "familyFood": {
-    "ko": "세 곳 모두 어린이 메뉴가 있어요. 7명이 함께 앉을 수 있는지는 전화로 확인해 주세요.",
-    "en": "All three have kids’ menus. Call ahead to confirm one table for six adults and one child."
+    "ko": "세 곳 모두 어린이 메뉴가 있어요. 7인석은 미리 전화로 확인해 주세요.",
+    "en": "All three have kids’ menus. Call ahead for a table for seven."
   },
   "diningMenu": {
     "ko": "메뉴",
@@ -882,8 +882,8 @@
     "en": "Burgers and salmon salad"
   },
   "sawmillTime": {
-    "ko": "일요일~화요일 7시~20시",
-    "en": "Sun–Tue 7 am–8 pm"
+    "ko": "일요일·월요일 7시~20시",
+    "en": "Sun & Mon 7 am–8 pm"
   },
   "sawmillMiles": {
     "ko": "차로 5.8마일",

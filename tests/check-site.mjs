@@ -109,6 +109,13 @@ assert(upcoming.includes('href="'+booking+'"'));
 assert.doesNotMatch(upcoming, /mail\.google\.com|booking_id|confirmation_number|[?&]pin=/i);
 const dining = upcoming.split('id="dining"')[1];
 assert(dining);
+assert.match(messages.nearFood.ko,/21일\(일\).*22일\(월\).*저녁/);
+assert.match(messages.nearFood.en,/Dinner.*Sun.*21.*Mon.*22/);
+for (const key of ['bildaTime','foxTime','sawmillTime']) {
+  assert.match(messages[key].ko, /일.*월/);
+  assert.match(messages[key].en, /Sun.*Mon/);
+  assert.doesNotMatch(messages[key].en, /Tue/);
+}
 const miles = [...dining.matchAll(/data-miles="([\d.]+)"/g)].map(m=>Number(m[1]));
 assert.deepEqual(miles,[2,2.4,5.8]);
 assert(miles.every(distance=>distance>0 && distance<=10));
