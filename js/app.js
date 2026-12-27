@@ -33,7 +33,8 @@ const madisonPhotos = [
 // The four older Madison filenames contain the same photos as madison-new-1 through 4.
 const photosFor = trip => trip.id === 'madison'
   ? [...madisonPhotos, ...trip.photos.filter(file => !/\/madison-[1-4]\.jpg$/.test(file))]
-  : [...trip.photos].sort((a,b) => Number(b.endsWith('/photo-3.jpg')) - Number(a.endsWith('/photo-3.jpg')));
+  : trip.id === 'milwaukee' ? [...trip.photos].sort((a,b) => Number(b.endsWith('/photo-3.jpg')) - Number(a.endsWith('/photo-3.jpg')))
+  : trip.photos;
 
 // The optimized images do not retain the camera's orientation metadata.
 const displayAngle = file => {
@@ -66,7 +67,8 @@ function renderFund() {
   const displayRecord = () => {
     const matches = record.naturalWidth > 0 && data.asOf === record.dataset.asOf
       && totals.balance === Number(record.dataset.cents) && totals.balance === cents(data.savingsBalance);
-    record.closest('.balance-row').classList.toggle('with-record',matches);
+    document.getElementById('bank-link').hidden = !matches;
+    if (!matches && document.getElementById('bank-viewer').open) document.getElementById('bank-viewer').close();
   };
   record.onload = displayRecord;
   record.onerror = displayRecord;
@@ -92,6 +94,7 @@ function renderFund() {
 
 const arrow = direction => '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="'+(direction<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
 let activeTrip = null;
+const houseAlbum = {id:'hubertus', photos:[]};
 function controls(id, title) {
   const button = (dir, key) => `<button type="button" data-trip="${id}" data-direction="${dir}"
     aria-label="${escapeHTML(title+' · '+t(key))}">${arrow(dir)}</button>`;
@@ -99,6 +102,17 @@ function controls(id, title) {
 }
 function refreshPhoto(trip) {
   const {id} = trip, index = imgIdx[id], photos = photosFor(trip);
+  if (trip === houseAlbum) {
+    const room = photos[index];
+    const image = document.getElementById('viewer-image');
+    image.className = '';
+    image.style.removeProperty('--angle');
+    image.src = room.querySelector('img').src;
+    image.alt = room.querySelector('img').alt;
+    document.getElementById('viewer-title').textContent = room.nextElementSibling.textContent;
+    document.querySelector('#viewer-controls span').textContent = (index+1)+' / '+photos.length;
+    return;
+  }
   const visible = [document.getElementById('card-'+id)];
   if (activeTrip === trip) visible.push(document.getElementById('viewer'));
   const alt = local(tripCopy[id]).title+' · '+t('photo')+' '+(index+1);
@@ -121,7 +135,7 @@ function cycleImg(trip, direction) {
 function openAlbum(trip) {
   const viewer = document.getElementById('viewer');
   activeTrip = trip;
-  const title = local(tripCopy[trip.id]).title;
+  const title = trip === houseAlbum ? t('springTitle') : local(tripCopy[trip.id]).title;
   document.getElementById('viewer-title').textContent = title;
   document.getElementById('viewer-controls').innerHTML = controls(trip.id, title);
   document.getElementById('madison-album').hidden = trip.id !== 'madison';
@@ -150,13 +164,21 @@ function renderHome() {renderFund();renderTrips();}
 document.addEventListener('DOMContentLoaded',()=>{
   renderHome();
   const viewer = document.getElementById('viewer');
+  houseAlbum.photos = [...document.querySelectorAll('a.room')];
+  houseAlbum.photos.forEach((room,index)=>room.addEventListener('click', event=>{
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    imgIdx.hubertus = index;
+    openAlbum(houseAlbum);
+  }));
+  document.getElementById('bank-link').addEventListener('click',()=>document.getElementById('bank-viewer').showModal());
   document.getElementById('print-ledger').addEventListener('click', () => window.print());
   document.addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
     const {open,trip,direction} = button.dataset;
     if (open) openAlbum(data.trips.find(item => item.id === open));
-    if (direction) cycleImg(data.trips.find(item => item.id === trip), Number(direction));
+    if (direction) cycleImg(activeTrip || data.trips.find(item => item.id === trip), Number(direction));
   });
   document.getElementById('close-viewer').addEventListener('click',()=>viewer.close());
   viewer.addEventListener('close',()=>{activeTrip=null;});

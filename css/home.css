@@ -1,69 +1,14 @@
-:root{--ink:#202020;--muted:#575757;--line:#dadada}
-*{box-sizing:border-box}
-body{margin:0;background:white;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Arial,sans-serif;word-break:keep-all}
-h1,h2,h3,dl,dd,p{margin:0}
-h1,h2,h3{line-height:1.28;letter-spacing:-.023em}
-h1{font-size:1.56rem}
-h2{font-size:1.17rem}
-h3{font-size:1.06rem;font-weight:600}
-a{color:inherit;text-underline-offset:3px}
-button{background:white;border:0;color:inherit;cursor:pointer;display:inline-flex;justify-content:center;align-items:center;min-height:40px;min-width:40px;font:inherit;padding:0}
-button:hover{background:#f3f3f3}
-button:focus-visible,a:focus-visible,.language-switch button:focus-visible{outline:2px solid #333;outline-offset:3px}
-.page-width{width:min(850px,calc(100% - 60px));margin-inline:auto}
-.skip-link{position:absolute;top:8px;left:8px;transform:translateY(-160%);background:white;padding:10px;z-index:5}
-.skip-link:focus{transform:none}
-.fund-header{display:flex;align-items:center;gap:16px;padding:19px 0 14px;border-bottom:2px solid var(--ink)}
-.fund-header h1{margin-right:auto}
-.fund-header .language-switch{background:white;border-color:#b9b9b9;border-radius:7px;padding:2px;gap:1px}
-.fund-header .language-switch button{color:var(--muted);min-height:32px;min-width:54px;padding:5px 9px;border-radius:4px;font:inherit;font-size:.86rem}
-.fund-header .language-switch button[aria-pressed=true]{background:#eaeaea;color:#111;font-weight:700}
-#print-ledger{font-size:.88rem;gap:7px;padding-inline:4px}
-section{padding:22px 0;border-bottom:1px solid #aaa}
-#ledger{scroll-margin-top:120px}
-.family-photo{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:50% 48%;border-radius:6px}
-@media screen and (min-width:700px),print{
-  #ledger{display:grid;grid-template-columns:53% minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(20px,3vw,30px)}
-  .family-photo{grid-column:1;grid-row:1/3;align-self:center}
-  .fund-heading{grid-column:2}
-  .fund-summary{grid-column:2;display:grid;grid-template-rows:repeat(4,1fr)}
-  #ledger .fund-summary>div{align-items:center}
-  .fund-notes{grid-column:1/-1;margin-top:17px}
-}
-@media screen and (max-width:699px){
-  .family-photo{margin-bottom:19px;aspect-ratio:1.68}
-}
-.fund-heading,.section-heading,.caption,.viewer-head,.viewer-foot{display:flex;align-items:baseline;justify-content:space-between;gap:5px 14px;flex-wrap:wrap}
-.fund-heading,.section-heading,#memories-heading{margin-bottom:12px}
-.fund-heading time,.booked,.caption p,.viewer-foot a{font-size:.89rem;color:var(--muted)}
-.fund-summary{font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
-.fund-summary>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line)}
-.fund-summary dd{font-weight:500}
-.fund-summary>div:last-child{background:#f2f2f2;font-weight:700;border-bottom-color:#aaa}
-#balance{font-size:1.23rem;font-weight:700}
-.bank-name,#balance-record{display:none}
-@media screen{
-  .fund-summary{grid-template-rows:repeat(3,1fr) auto}
-  .fund-summary>.balance-row.with-record{position:relative;padding:0;border:0;background:#fff}
-  .balance-row.with-record dd{width:100%}
-  .with-record #balance-record{display:block;width:100%;height:auto;border-radius:0 0 5px 5px}
-  .with-record dt{position:absolute;right:5%;top:50%;transform:translateY(-50%);text-align:right;color:white;font-size:clamp(.88rem,1.6vw,1.05rem)}
-  .with-record .bank-name{display:block;font-size:.83em;font-weight:400;margin-top:2px}
-  .with-record #balance{position:absolute;clip:rect(0,0,0,0);clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-}
-.fund-notes{font-size:.94rem;margin-top:14px;line-height:1.55}
-.fund-notes p+p{margin-top:3px}
-.fund-notes strong{font-weight:600}
-.booked{font-weight:600;color:#303030}
-.house{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:24px}
-.house-photo,.house-photo img{display:block;width:100%;border-radius:5px}
-.house-photo img{height:auto;aspect-ratio:1.82;object-fit:cover;object-position:50% 54%}
-.house-info h3{font-size:1.12rem;margin-bottom:3px}
-.house-features{font-size:.94rem;line-height:1.5;color:#444;margin-top:9px}
-.house-total{border-top:1px solid var(--line);padding-top:9px;margin-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:.94rem}
-.house-total strong{font-size:1.14rem;font-variant-numeric:tabular-nums}
-@media screen and (max-width:630px){.house{grid-template-columns:1fr;gap:12px}.house-info h3{font-size:1.05rem}}
-#memories{border:0;padding-bottom:32px}
+:root{--ink:#252525;--muted:#626262;--paper:#fff;--line:#deddd8;--dark:#191c1b;--dark-muted:#c2c8c4;--coral:#ff797c;--green:#086359;--gold:#ffd077;--white:#fff;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1.5rem}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:16px;line-height:1.75}button,a,summary{-webkit-tap-highlight-color:transparent}a{color:var(--green);text-underline-offset:.25em;text-decoration-thickness:1px}button{font:inherit;cursor:pointer;color:inherit}button,summary{min-height:44px}button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green);outline-offset:4px}::selection{background:#d0e5dc;color:var(--ink)}.page-width{width:min(1080px,calc(100% - 64px));margin-inline:auto}h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance;line-height:1.3}h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;letter-spacing:-.03em}h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.025em}h3{font-size:1.35rem;letter-spacing:-.02em}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.skip-link{position:absolute;top:8px;left:8px;transform:translateY(-160%);padding:12px;background:var(--white);z-index:20}.skip-link:focus{transform:none}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.hero-top nav{display:flex;gap:24px;flex-wrap:wrap}
+.hero-top nav a{color:var(--dark-muted);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hero-top nav a:hover{color:var(--white);text-decoration:underline}
+.hero-header :focus-visible{outline-color:var(--gold)}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:20px}
+.leading-stay{padding:24px;background:#eef4ee;border:1px solid #b9cbc0;border-radius:var(--radius)}
+.leading-stay-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px 28px}
+.leading-stay-dates{color:var(--green);font-size:clamp(1.2rem,2.2vw,1.5rem);font-weight:700;line-height:1.4;margin-top:18px}
 #trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .cover{display:block;overflow:hidden;width:100%;aspect-ratio:1.7;border-radius:5px;background:#f6f6f6;cursor:zoom-in}
 .cover,.viewer-stage{position:relative;overflow:hidden;container-type:size}
@@ -71,7 +16,7 @@ section{padding:22px 0;border-bottom:1px solid #aaa}
 .cover img.album-cover{object-fit:cover;object-position:50% 43%}
 .cover img.portrait-turn,.viewer-stage img.portrait-turn{width:100cqh;height:100cqw}
 #card-milwaukee .cover img.album-cover{object-position:50% 53%}
-.caption{align-items:center;margin-top:10px;gap:6px}
+.caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:10px;gap:6px}
 .caption p{margin-top:2px}
 .photo-controls{display:flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.87rem}
 .photo-controls button,#close-viewer{border-radius:50%}
@@ -83,64 +28,158 @@ body:has(#viewer[open]){overflow:hidden}
 .viewer-head{margin-bottom:8px}
 .viewer-foot{margin-top:8px}
 .viewer-stage{display:block;width:100%;height:calc(92vh - 138px);height:calc(92dvh - 138px);touch-action:pan-y pinch-zoom}
-@media(max-width:740px){
+button{display:inline-flex;align-items:center;justify-content:center;padding:0;min-width:40px;border:0;background:none}
+button[hidden]{display:none}
+.hero-header,#ledger{background:var(--dark);color:white;word-break:keep-all}
+.hero-top{padding:24px 0 20px;border-bottom:1px solid #424b46}
+.hero-top h1{font-size:clamp(1.8rem,3.3vw,2.5rem);letter-spacing:-.045em;line-height:1.15}
+.hero-actions{flex-direction:row;align-items:center;gap:24px}
+.hero-top nav{font-size:.94rem;gap:24px;font-weight:500}
+.hero-top nav a{color:#edf0ee}
+.hero-top .language-switch{padding:3px;gap:2px;border:1px solid #58615c;background:transparent;border-radius:9px}
+.hero-top .language-switch button{padding:6px 10px;min-height:33px;min-width:53px;font-size:.83rem;border-radius:6px}
+#print-ledger{gap:6px;font-size:.88rem;color:#e7ece9}
+#ledger{scroll-margin-top:180px;padding:26px 0 23px}
+.fund-layout{display:grid;grid-template-columns:1fr 46%;gap:5.5%;align-items:center}
+.family-photo{width:100%;height:auto;display:block;aspect-ratio:1.66;object-fit:cover;object-position:50% 48%;border-radius:var(--radius)}
+.balance-head,.balance-row,.fund-summary>div,.house-info{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.balance-head{align-items:center;color:var(--dark-muted)}
+.balance-head h2{font-weight:500;font-size:1rem;color:white}
+#ledger-date{font-size:.87rem}
+.balance-row{align-items:center}
+#balance{font-size:clamp(2.45rem,5vw,3.5rem);line-height:1.35;font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#bank-link{font-size:.85rem;color:var(--gold);gap:5px}
+#bank-link:hover,.listing-link:hover{text-decoration:underline}
+.fund-summary{margin:12px 0 10px;border-top:1px solid #47504a}
+.fund-summary>div{border-bottom:1px solid #39433d;padding:6px 0}
+.fund-summary dt{font-size:.94rem;color:#d6ded9}
+.fund-summary dd{font-weight:600;font-size:1.02rem;margin:0;font-variant-numeric:tabular-nums}
+.fund-note{color:var(--gold);text-wrap:balance;font-size:.89rem;line-height:1.5}
+.pause{display:flex;gap:10px;align-items:flex-start;margin-top:23px;padding-top:17px;border-top:1px solid #424b46;color:#d6ded9;font-size:.94rem;line-height:1.55}
+.pause svg{color:var(--gold);flex:none;margin-top:2px}
+.pause strong{color:white;font-weight:600}
+#spring,#memories{padding:31px 0 35px;word-break:keep-all}
+#spring{border-bottom:1px solid var(--line)}
+.section-heading,#memories-heading{margin-bottom:16px}
+.section-heading{gap:12px}
+.section-heading h2,#memories-heading{font-size:clamp(1.4rem,2.4vw,1.85rem)}
+.listing-link{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:.92rem;font-weight:500}
+.leading-stay{padding:22px 24px 20px;border-radius:var(--radius);border:1px solid #c6dad0;background:#eff5f0}
+.house-info{align-items:center;gap:20px;margin-bottom:18px}
+.leading-stay-heading{align-items:center;justify-content:flex-start;gap:8px 16px;flex-wrap:wrap}
+.leading-stay-heading h3{font-size:clamp(1.3rem,2.1vw,1.63rem);letter-spacing:-.035em}
+.booked{display:inline-flex;gap:5px;align-items:center;color:var(--green);font-weight:600;font-size:.87rem;white-space:nowrap}
+.leading-stay-dates{font-size:1.08rem;color:var(--green);margin:7px 0 4px;font-weight:600}
+.leading-stay-facts{text-wrap:balance;font-size:.93rem;color:#354d42}
+.house-total{display:flex;flex-direction:column;align-items:flex-end;color:#355447;font-size:.9rem;flex:none}
+.house-total strong{font-size:clamp(1.45rem,2.5vw,1.95rem);letter-spacing:-.03em;font-weight:700;line-height:1.35;color:var(--green)}
+.house-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{margin:0}
+.room{display:block;cursor:zoom-in;overflow:hidden;border-radius:9px;background:#dae6df}
+.room img{display:block;width:100%;height:auto;aspect-ratio:1.61;object-fit:cover}
+figcaption{font-size:.875rem;color:#354d42;text-align:center;margin-top:5px}
+.cover{border-radius:var(--radius);line-height:1}
+.caption h3{font-size:1.3rem}
+.caption p{font-size:.9rem;color:var(--muted)}
+.photo-controls button:hover,#close-viewer:hover{background:#ecf3ee}
+.photo-controls button{color:var(--green)}
+#bank-viewer{width:min(480px,94vw);padding:12px 18px 18px;border:1px solid var(--line);border-radius:14px}
+#bank-viewer::backdrop{background:rgba(18,28,23,.56)}
+#bank-viewer img{display:block;width:100%;height:auto;border-radius:6px}
+#bank-viewer button{font-size:1.55rem}
+#bank-viewer h3{font-size:1.08rem}
+.viewer-head,.viewer-foot{display:flex;justify-content:space-between;gap:10px}
+@media(max-width:850px){
+  .page-width{width:calc(100% - 40px)}
+  .hero-top .hero-actions{width:auto;flex:none;gap:12px;flex-wrap:nowrap}
+  .hero-top nav{display:none}
+  .fund-layout{gap:4%;grid-template-columns:1fr 46%}
+  .family-photo{aspect-ratio:1.34}
+  .house-photo-grid{gap:10px}
+  .leading-stay{padding:18px}
+  .room img{aspect-ratio:1.3}
+}
+@media(max-width:699px){
   .page-width{width:calc(100% - 36px)}
-  .fund-header{gap:9px;padding:12px 0}
-  .fund-header h1{font-size:1.26rem}
-  #trip-grid{gap:16px}
-  .photo-controls button{min-width:36px}
-  .photo-controls span{min-width:47px}
-}
-@media(max-width:630px){
-  #trip-grid{grid-template-columns:1fr;gap:22px}
-  .cover{aspect-ratio:1.68}
-  .fund-header{gap:5px}
-  .fund-header .language-switch button{min-width:42px;padding-inline:6px;font-size:.8rem}
-  #print-ledger{min-width:34px;padding:0}
+  .hero-top{padding:14px 0 13px;gap:4px}
+  .hero-top h1{font-size:clamp(1.18rem,5.7vw,1.55rem)}
+  html[lang=en] .hero-top h1{font-size:clamp(1rem,4.8vw,1.38rem)}
+  .hero-top .hero-actions{gap:3px}
+  .hero-top .language-switch{padding:2px;gap:0}
+  .hero-top .language-switch button{min-width:39px;font-size:.78rem;padding:3px 6px}
+  #print-ledger{min-width:32px}
   #print-ledger span{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}
-  #print-ledger svg{width:19px;height:19px}
-  section{padding:18px 0}
-  h2{font-size:1.08rem}
-  h3{font-size:1rem}
-  .fund-summary>div{padding:8px 6px}
-  .fund-heading time,.booked{font-size:.82rem}
-  .fund-notes{font-size:.92rem}
-  .fund-notes p+p{margin-top:6px}
-  .fund-heading,.section-heading,#memories-heading{margin-bottom:10px}
-  .caption{margin-top:7px}
-  .photo-controls button{min-width:40px}
+  #ledger{padding:16px 0 19px}
+  .fund-layout{grid-template-columns:1fr;gap:18px}
+  .family-photo{grid-row:1;aspect-ratio:1.75;border-radius:10px}
+  .fund-summary{margin:6px 0 10px}
+  .fund-summary>div{padding:4px 0}
+  .pause,.fund-note{font-size:.88rem}
+  .pause{margin-top:12px;padding-top:12px;gap:8px}
+  .pause strong{display:block;margin-top:3px}
+  #spring,#memories{padding:22px 0}
+  .section-heading,#memories-heading{margin-bottom:12px}
+  .listing-link{font-size:.82rem}
+  .leading-stay{padding:16px 14px 14px}
+  .house-info{display:block;margin:0 0 12px}
+  .leading-stay-heading{gap:5px 11px}
+  .leading-stay-heading h3{font-size:1.22rem}
+  .leading-stay-dates{font-size:1rem}
+  .booked,.leading-stay-facts{text-wrap:balance;font-size:.83rem;line-height:1.5}
+  .house-total{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #c8dbcf;margin-top:12px;padding-top:10px}
+  .house-total strong{font-size:1.32rem}
+  .house-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}
+  .house-photo-grid figure:first-child{grid-column:1/-1}
+  .house-photo-grid figure:first-child img{aspect-ratio:1.82}
+  .room img{aspect-ratio:1.42}
+  figcaption{margin-top:4px;font-size:.8rem;line-height:1.25}
+  #trip-grid{grid-template-columns:1fr;gap:20px}
+  .viewer-foot{flex-wrap:wrap}
   #viewer{padding:8px}
-}
-@media(max-width:440px){
-  html[lang=en] .fund-header h1{font-size:1.06rem}
-  .viewer-foot{justify-content:space-evenly;gap:3px}
-  .viewer-stage{height:calc(92dvh - 164px)}
+  .viewer-stage{height:calc(92dvh - 168px)}
 }
 @media(max-width:365px){
-  .page-width{width:calc(100% - 26px)}
-  .fund-header h1{font-size:1.08rem}
-  .fund-header .language-switch button{padding-inline:3px;min-width:39px}
-  .fund-heading{gap:5px}
-  html[lang=en] .fund-heading time{font-size:.77rem}
-  html[lang=en] .fund-heading h2{font-size:1rem}
+  .page-width{width:calc(100% - 24px)}
+  .hero-top .language-switch button{font-size:.74rem;padding:3px 4px}
+  #balance{font-size:2.05rem}
+  html[lang=en] .hero-top h1{font-size:.99rem}
+  .balance-head h2{font-size:.92rem}
+  #ledger-date{font-size:.77rem}
 }
-@page{size:auto;margin:15mm}
+@page{size:auto;margin:12mm}
 @media print{
-  body{font-size:11pt}
+  body{color:black;background:white;font-size:10pt;line-height:1.35}
+  .hero-header,#ledger{color:#171717;background:white}
   .page-width{width:100%}
-  .skip-link,.fund-header .language-switch,#print-ledger,.photo-controls,#viewer,body>noscript{display:none!important}
-  .fund-header{padding:0 0 10pt}
-  section,#memories{padding:12pt 0;break-inside:avoid}
-  h1{font-size:17pt}
-  h2{font-size:13pt}
-  .fund-summary>div{padding:5pt 6pt}
-  .fund-summary>div:last-child{border-bottom-color:#555}
-  .fund-notes{margin-top:8pt;font-size:10.5pt}
-  #trip-grid{grid-template-columns:1fr 1fr;gap:14pt}
-  .cover{aspect-ratio:1.7}
-  .house{grid-template-columns:40% 1fr;gap:14pt}
-  .house-info h3,.house-total strong{font-size:11.5pt}
-  .house-features,.house-total{font-size:10pt;margin-top:4pt}
-  .house-total{padding-top:4pt}
+  .hero-actions,.skip-link,#bank-link,.listing-link,.photo-controls,dialog,body>noscript{display:none!important}
+  .hero-top{padding:0 0 8pt}
+  .hero-top h1{font-size:18pt}
+  #ledger,#spring,#memories{padding:9pt 0;border-bottom:1px solid #aaa;break-inside:avoid}
+  #memories{border:0}
+  .fund-layout{grid-template-columns:1fr 43%;gap:20pt}
+  .family-photo{aspect-ratio:1.59}
+  #balance{font-size:25pt}
+  .fund-summary{margin:4pt 0 5pt}
+  .fund-summary>div{padding:2.5pt 0}
+  .balance-head h2,.fund-summary dt,.fund-note,.pause,.pause strong,.balance-head,.pause svg,.fund-summary dd,#ledger-date{font-size:9pt;color:#222}
+  .fund-summary,.fund-summary>div,.pause{border-color:#bbb}
+  .pause{padding-top:6pt;margin-top:7pt}
+  .pause svg{display:none}
+  .leading-stay{background:white;padding:10pt;border-color:#aaa}
+  .house-info,.section-heading,#memories-heading{margin-bottom:6pt}
+  .leading-stay-heading h3,.caption h3,.leading-stay-dates{font-size:11pt}
+  .leading-stay-dates{margin:2pt 0}
+  .section-heading h2,#memories-heading,.house-total strong{font-size:14pt}
+  .leading-stay-facts,.booked,.house-total,figcaption,.caption p{font-size:9pt}
+  .house-photo-grid{gap:8pt}
+  .room img{aspect-ratio:1.67}
+  .cover{aspect-ratio:1.78}
   .caption{margin-top:6pt}
+  .house-photo-grid img,.cover,.family-photo,.room{border-radius:4pt}
 }
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .room img{transition:transform .25s ease}
+  .room:hover img{transform:scale(1.035)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

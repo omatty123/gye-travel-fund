@@ -34,7 +34,7 @@
     "en": "Past trips"
   },
   "fundBalance": {
-    "ko": "여행 계 잔액",
+    "ko": "여행계 잔액",
     "en": "Travel fund balance"
   },
   "calculating": {
@@ -50,8 +50,8 @@
     "en": "Exterior of the Hubertus house · View on Vrbo"
   },
   "houseFeatures": {
-    "ko": "침실 3개와 로프트, 게임룸, 숲이 보이는 데크와 야외 화덕이 있는 독채입니다.",
-    "en": "The house has three bedrooms, a loft, a game room, a deck overlooking the woods and a fire pit."
+    "ko": "침실 3개와 로프트 · 욕실 3.5개 · 게임룸 · 야외 화덕",
+    "en": "3 bedrooms + loft · 3½ baths · Game room · Fire pit"
   },
   "houseTotal": {
     "ko": "2박 총 숙박비",
@@ -102,12 +102,12 @@
     "en": "Living room"
   },
   "houseBasement": {
-    "ko": "지하 게임룸",
-    "en": "Basement game room"
+    "ko": "게임룸",
+    "en": "Game room"
   },
   "houseDeck": {
     "ko": "숲이 보이는 데크",
-    "en": "Deck overlooking the woods"
+    "en": "Wooded deck"
   },
   "houseLivingAlt": {
     "ko": "소파와 큰 창문이 있고 데크 쪽이 보이는 거실",
@@ -798,15 +798,15 @@
     "en": "Print"
   },
   "fundCurrent": {
-    "ko": "세 가족 모두 {start}부터 {month}까지 회비를 완납했습니다. (가족당 {amount})",
-    "en": "All three households paid {amount} each for {start} through {month}."
+    "ko": "세 가족 모두 완납 · 가족당 {amount} ({start}~{month})",
+    "en": "All three households paid in full · {amount} each ({start} – {month})"
   },
   "fundPause": {
     "ko": "{first}과 {last}에는 회비를 내지 않습니다.",
     "en": "No dues in {first} or {last}."
   },
   "fundResume": {
-    "ko": "{next}부터 가족당 월 {rate}씩 다시 납부합니다.",
+    "ko": "{next}부터 가족당 월 {rate}씩 다시 냅니다.",
     "en": "Monthly payments of {rate} per household resume in {next}."
   },
   "asOf": {
@@ -832,6 +832,14 @@
   "viewPhoto": {
     "ko": "사진 크게 보기",
     "en": "Enlarge photo"
+  },
+  "bankLink": {
+    "ko": "은행 잔액 보기",
+    "en": "View bank record"
+  },
+  "viewListing": {
+    "ko": "Vrbo에서 숙소 보기",
+    "en": "View on Vrbo"
   }
 };
   const valid = value => value === 'en' || value === 'ko';

@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <script src="js/i18n.js?v=20261226-house"></script>
+  <script src="js/i18n.js?v=20261226-refined"></script>
   <link rel="stylesheet" href="css/shared.css?v=20260913-lang1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-i18n="siteTitle">우리 가족 여행 계</title>
@@ -20,14 +20,20 @@
   <meta data-i18n-content="siteDescription" name="twitter:description" content="우리 가족 여행계 결산과 다음 여행, 지난 여행 사진">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://omatty123.github.io/gye-travel-fund/assets/images/family-hero.jpg">
-  <link rel="stylesheet" href="css/home.css?v=20261226-house">
+  <link rel="stylesheet" href="css/home.css?v=20261226-refined">
   <script src="js/fund-data.js?v=20261226-fund" defer></script>
-  <script src="js/app.js?v=20261226-house" defer></script>
+  <script src="js/app.js?v=20261226-refined" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
-  <header class="fund-header page-width">
-    <h1 data-i18n="siteTitle">우리 가족 여행 계</h1>
+  <header class="hero-header"><div class="page-width">
+    <div class="hero-top">
+      <h1 data-i18n="siteTitle">우리 가족 여행 계</h1>
+      <div class="hero-actions">
+        <nav data-i18n-aria-label="mainNav" aria-label="주요 메뉴">
+          <a href="#spring" data-i18n="upcomingHeading">다음 여행</a>
+          <a href="#memories" data-i18n="pastTitle">지난 여행</a>
+        </nav>
     <div class="language-switch" data-language-switch role="group" aria-label="언어 선택">
       <button type="button" data-language="ko" lang="ko" aria-label="한국어" aria-pressed="true">한국어</button>
       <button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">English</button>
@@ -36,57 +42,90 @@
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>
       <span data-i18n="printLedger">인쇄</span>
     </button>
-  </header>
-  <main id="main" class="page-width">
-    <section id="ledger" aria-labelledby="ledger-heading">
-      <img class="family-photo" src="assets/optimized/family-hero.webp"
-        width="1000" height="750" fetchpriority="high"
-        alt="밀워키 여행에서 온 가족과 반려견 두 마리가 함께 찍은 사진" data-i18n-alt="familyPortrait">
-      <div class="fund-heading">
-        <h2 id="ledger-heading" data-i18n="fundHeading">여행계 결산</h2>
-        <time id="ledger-date"></time>
       </div>
-      <dl class="fund-summary">
+    </div>
+  </div></header>
+  <main id="main">
+    <section id="ledger" aria-labelledby="ledger-heading">
+      <div class="page-width">
+        <div class="fund-layout">
+          <div class="fund-total">
+            <div class="balance-head">
+              <h2 id="ledger-heading" data-i18n="fundBalance">여행 계 잔액</h2>
+              <time id="ledger-date"></time>
+            </div>
+            <div class="balance-row">
+              <strong id="balance"></strong>
+              <button id="bank-link" type="button" aria-haspopup="dialog">
+                <span data-i18n="bankLink">은행 잔액 보기</span>
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16 16 4M5 4h11v11"/></svg>
+              </button>
+            </div>
+            <dl class="fund-summary">
         <div><dt data-i18n="contributionsTotal">총 납입액</dt><dd id="contributions"></dd></div>
         <div><dt data-i18n="expenses">총 지출액</dt><dd id="expenses"></dd></div>
         <div><dt data-i18n="interest">이자 수입</dt><dd id="interest"></dd></div>
-        <div class="balance-row">
-          <dt><span data-i18n="balance">현재 잔액</span><span class="bank-name">Capital One</span></dt>
-          <dd>
-            <span id="balance"></span>
-            <img id="balance-record" src="assets/optimized/balance-2026-12-26.png"
-              width="648" height="181" alt="" data-as-of="2026-12-26" data-cents="206726">
-          </dd>
+            </dl>
+            <p class="fund-note" id="paid-through"></p>
+          </div>
+          <img class="family-photo" src="assets/optimized/family-hero.webp"
+        width="1000" height="750" fetchpriority="high"
+        alt="밀워키 여행에서 온 가족과 반려견 두 마리가 함께 찍은 사진" data-i18n-alt="familyPortrait">
         </div>
-      </dl>
-      <div class="fund-notes">
-        <p id="paid-through"></p>
-        <p><span id="pause-dates"></span> <strong id="resume-date"></strong></p>
+        <p class="pause"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18M10 14v3m4-3v3"/></svg><span><span id="pause-dates"></span> <strong id="resume-date"></strong></span></p>
       </div>
     </section>
-    <section id="spring" aria-labelledby="spring-heading">
+    <section id="spring" class="page-width" aria-labelledby="spring-heading">
       <div class="section-heading">
         <h2 id="spring-heading" data-i18n="upcomingHeading">다음 여행</h2>
-        <span class="booked" data-i18n="leadingStatus">숙소 예약 완료</span>
+        <a class="listing-link" href="https://www.vrbo.com/9906021ha" target="_blank" rel="noopener noreferrer"><span data-i18n="viewListing">Vrbo에서 숙소 보기</span> ↗</a>
       </div>
-      <div class="house">
-        <a href="https://www.vrbo.com/9906021ha" class="house-photo" target="_blank" rel="noopener noreferrer">
-          <img src="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/3d162984.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" width="1200" height="800" referrerpolicy="no-referrer"
-               data-i18n-alt="houseExterior" alt="휴버터스 숙소 외관 사진 · Vrbo에서 보기">
-        </a>
+      <article class="leading-stay" aria-labelledby="leading-stay-heading">
         <div class="house-info">
-          <h3 data-i18n="springTitle">위스콘신주 휴버터스</h3>
-          <p data-i18n="springGroup">2027년 3월 21~23일</p>
-          <p class="house-features" data-i18n="houseFeatures">침실 3개와 로프트, 게임룸, 숲이 보이는 데크와 야외 화덕이 있는 독채입니다.</p>
-          <p class="house-total"><span data-i18n="houseTotal">2박 총 숙박비</span> <strong>$1,462.23</strong></p>
+          <div>
+            <div class="leading-stay-heading">
+              <h3 id="leading-stay-heading" data-i18n="springTitle">위스콘신주 휴버터스</h3>
+              <span class="booked"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 8 4 4 8-9"/></svg><span data-i18n="leadingStatus">숙소 예약 완료</span></span>
+            </div>
+            <p class="leading-stay-dates" data-i18n="springGroup">2027년 3월 21~23일</p>
+            <p class="leading-stay-facts" data-i18n="houseFeatures">침실 3개와 로프트 · 욕실 3.5개 · 게임룸 · 야외 화덕</p>
+          </div>
+          <div class="house-total"><span data-i18n="houseTotal">2박 총 숙박비</span><strong>$1,462.23</strong></div>
         </div>
-      </div>
+        <div class="house-photo-grid">
+          <figure>
+            <a class="room" href="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/2b9e72e4.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" target="_blank" rel="noopener noreferrer">
+              <img src="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/2b9e72e4.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" width="1200" height="800" referrerpolicy="no-referrer" decoding="async" data-i18n-alt="houseLivingAlt" alt="소파와 큰 창문이 있고 데크가 보이는 거실">
+            </a>
+            <figcaption data-i18n="houseLiving">거실</figcaption>
+          </figure>
+          <figure>
+            <a class="room" href="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/99709226.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" target="_blank" rel="noopener noreferrer">
+              <img src="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/99709226.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" width="1200" height="800" referrerpolicy="no-referrer" decoding="async" data-i18n-alt="houseBasementAlt" alt="당구대, 소파, 아케이드 게임 테이블과 바가 있는 지하 게임룸">
+            </a>
+            <figcaption data-i18n="houseBasement">지하 게임룸</figcaption>
+          </figure>
+          <figure>
+            <a class="room" href="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/9e5faba0.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" target="_blank" rel="noopener noreferrer">
+              <img src="https://media.vrbo.com/lodging/101000000/100930000/100926300/100926244/9e5faba0.jpg?impolicy=resizecrop&amp;rw=1200&amp;ra=fit" width="1200" height="800" referrerpolicy="no-referrer" decoding="async" data-i18n-alt="houseDeckAlt" alt="빨간 쿠션 의자와 숲 전망이 있는 데크">
+            </a>
+            <figcaption data-i18n="houseDeck">숲이 보이는 데크</figcaption>
+          </figure>
+        </div>
+      </article>
     </section>
-    <section id="memories" aria-labelledby="memories-heading">
+    <section id="memories" class="page-width" aria-labelledby="memories-heading">
       <h2 id="memories-heading" data-i18n="pastTitle">지난 여행</h2>
       <div id="trip-grid"></div>
     </section>
   </main>
+  <dialog id="bank-viewer" aria-labelledby="bank-heading">
+    <div class="viewer-head"><h3 id="bank-heading">Capital One</h3>
+      <form method="dialog"><button type="submit" data-i18n-aria-label="closePhoto" aria-label="사진 닫기">×</button></form>
+    </div>
+    <img id="balance-record" src="assets/optimized/balance-2026-12-26.png" width="648" height="181"
+         data-as-of="2026-12-26" data-cents="206726" alt="Capital One · $2,067.26">
+  </dialog>
   <dialog id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-head">
       <h3 id="viewer-title"></h3>
@@ -94,7 +133,7 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
       </button>
     </div>
-    <div class="viewer-stage"><img id="viewer-image" alt=""></div>
+    <div class="viewer-stage"><img id="viewer-image" alt="" referrerpolicy="no-referrer"></div>
     <div class="viewer-foot">
       <div class="photo-controls" id="viewer-controls"></div>
       <a id="madison-album" href="madison-photos.html" data-i18n="fullAlbum">매디슨 사진과 영상</a>
